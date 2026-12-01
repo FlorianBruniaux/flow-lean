@@ -1,0 +1,86 @@
+Create ONE finished explanatory data infographic in ENGLISH, landscape 3:2. This is a public README hero for the flow-lean Markdown skill. The diagram describes instructions an LLM agent follows, not an enforced software pipeline. Use only the public facts and closed visible text below. Do not browse or invent.
+
+EDITORIAL VISUAL STYLE
+Warm ivory paper #F3F0E9, warm white cards #FBF9F4, near-black graphite #191B1D, charcoal #292C30, vivid orange #F97316. Large bold condensed headline resembling Barlow Condensed, clean IBM Plex Sans style body, IBM Plex Mono style technical labels and command. Black text on orange, dark text on paper. Fine graphite pencil diagrams and crisp geometric layout. Modest corner radii, thin charcoal strokes, hard offset shadows, small orange industrial brick markers. Generous gutters, strong typography, subtle paper grain, small purposeful graphite drawings. No gradients, neon, blue, teal, purple, glossy 3D, stock imagery, decorative charts, invented badges or client branding. The ONLY saturated orange card is the depth-decision panel. Other orange appears only as small step markers and thin connectors. A tiny person with a task sheet may accompany the request and a small pencil robot may accompany the agent scope card. No caricature of a real person, no likeness, no initials, no personal monogram.
+
+CANVAS AND HIERARCHY
+This is a FINISHED PUBLICATION, never an annotated layout or a wireframe. No percentages, measurement guides, coordinates, layout labels or connector IDs may appear. Use large readable body text at 1000 pixels display width. Keep generous outer margins and clear gutters.
+Spacious hero header at top left. Beneath it, three preparation cards in a horizontal row: REQUEST, SCOPE, PRESERVE.
+The middle row reads left to right: a compact orange decision panel, two stacked paper outcome cards in the center, one taller paper ANSWER ONCE card on the right. The orange panel contains its heading and decision question, nothing else. The upper outcome is the Yes path, the lower outcome is the No path. Keep the arrow labels outside all cards. The two paths merge only at ANSWER ONCE.
+Below the main flow, a full-width independent verification strip without arrows. Beneath that strip, two paper cards: a wide factual lookup example on the left and a limitations card on the right. The command in the example must remain on one line and be readable, so leave enough room for it. End with a thin source footer.
+
+CLOSED VISIBLE TEXT INVENTORY
+Header eyebrow, once: "FLOW-LEAN · ADAPTIVE OUTPUT CONTROL"
+Main headline, huge, top left, once: "Adapt the reply. Keep the evidence."
+Subtitle, once: "A Markdown skill guiding LLM agents, from scope to answer."
+
+Preparation card 1, each string once:
+"01 · REQUEST"
+"User sets the task and level"
+"concise · detailed · ultra"
+
+Preparation card 2, each string once:
+"02 · SCOPE"
+"Agent reads the affected code"
+"Reuse before building"
+
+Preparation card 3, each string once:
+"03 · PRESERVE"
+"Facts, risks and authorization"
+"Commands and code stay exact"
+
+Orange decision panel, each string once:
+"04 · CHOOSE DEPTH"
+"More detail requested or needed?"
+
+Upper paper outcome card, each string once:
+"Add required detail"
+"Steps, conditions and evidence"
+
+Lower paper outcome card, each string once:
+"Use short prose"
+"Result or command first"
+
+Two branch arrow labels, each once:
+"Yes"
+"No"
+
+Right answer card, each string once:
+"05 · ANSWER ONCE"
+"Table or diagram when useful"
+"Stop when the request is satisfied"
+
+Independent verification strip, each string once:
+"VERIFY SEPARATELY"
+"Check depth follows risk and uncertainty"
+"Short output does not reduce checks"
+
+Bottom example card, each string once:
+"EXAMPLE · FACTUAL LOOKUP"
+"Last commit that changed src/auth.ts"
+"/flow-lean ultra"
+"git log -1 --format=%H -- src/auth.ts"
+
+Bottom limitations card, each string once:
+"LIMITS"
+"Host controls loading and routing"
+"A footer does not prove loading"
+"No current qualifying paired benchmark"
+
+Footer, once: "github.com/FlorianBruniaux/flow-lean · source 2305869"
+
+EXACT DIRECTED CONNECTOR INVENTORY
+This diagram is acyclic. Draw exactly the connections described here, with a single clear arrowhead at each destination. No loops or return arrows.
+REQUEST to SCOPE, left to right.
+SCOPE to PRESERVE, left to right.
+PRESERVE down through the outer gutter and then left into CHOOSE DEPTH. Use one clean elbow path outside the preparation cards, with no passage through text or through any other card.
+CHOOSE DEPTH to Add required detail, labeled Yes.
+CHOOSE DEPTH to Use short prose, labeled No.
+Add required detail to ANSWER ONCE.
+Use short prose to ANSWER ONCE.
+Do not connect the two outcome cards to each other. Do not draw any arrow from ANSWER ONCE. The verification strip, example card and limitations card are explanatory callouts and have NO arrows. No extra directed arrows anywhere, including in icons.
+
+FACTUAL AND TYPOGRAPHIC CONSTRAINTS
+Print exactly the text inventory with the exact spelling and punctuation. Each listed string occurs once. Instruction headings, field names, layout terms and color codes are not visible text. No extra slogan, statistic, client name, watermark, command, badge or logo.
+SCOPE is the coding-task rule. The factual-lookup example is a separate task type, not a claim that code inspection is needed for every lookup. The example command is the documented behavioral canary, not a fabricated measured run.
+The prompt's decision represents response-detail selection by the agent. It is not a permission gate or a deterministic runner. Verification remains required according to risk. The source documents host-specific loading and routing and treats historical scores as historical. Do not add a savings percentage or any claim of guaranteed compliance, automatic activation, independent review or benchmark superiority.
