@@ -23,6 +23,10 @@ All notable changes to flow-lean are documented here.
 
 ### Added
 
+- An English README overview infographic with a public generation brief,
+  source-linked fact inventory and image provenance. Keep the Mermaid
+  response diagram and ASCII fallback as editable technical references.
+
 - Five regression cases for the synced rules: obsolete versus unrelated
   comments, debug spiral with and without available evidence, codebase
   reuse, and caller scope (30 cases total).

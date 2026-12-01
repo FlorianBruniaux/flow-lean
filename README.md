@@ -30,6 +30,10 @@ Claude Code and Codex; other hosts can load the same plain-Markdown skill.
 
 </div>
 
+![Flow Lean instructions: preserve facts, choose the required response detail, answer once, and verify according to risk. Host loading and benchmark limits are shown.](docs/assets/flow-lean-overview.png)
+
+[Infographic sources, prompt and provenance](docs/assets/flow-lean-overview.provenance.md)
+
 ## Examples
 
 **By task type.** Compression scales with what's being asked, not blindly with
