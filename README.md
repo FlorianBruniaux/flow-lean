@@ -324,6 +324,12 @@ historical evidence, not a current compression or performance claim.
 
 ## Eval
 
+The [draft and display pilot](evals/STYLE-PILOT.md) separates response volume,
+fidelity and completion effort from terminal rendering. Offline tools measure
+saved responses and check a personal-pilot decision without changing the existing
+release gate. [Native checks](evals/NATIVE-STYLE-CHECKS.md) remain separate from
+structural tests. These additions do not establish a model-quality improvement.
+
 [`EVAL.md`](EVAL.md) is a 25-case regression battery, form (brevity, useful
 formatting, requested detail, and preserved risk) and fact (no invented
 specifics) graded apart. Run it in a fresh

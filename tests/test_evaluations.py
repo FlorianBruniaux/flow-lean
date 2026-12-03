@@ -253,6 +253,19 @@ sys.exit(row.get('exit', 0))
             self.assertNotEqual(self.run_cli('--budget-usd', value).returncode, 0)
         self.assertFalse(self.state.exists())
 
+    def test_missing_budget_cannot_launch_runner_or_version_command(self):
+        # A real fixture would record either command before returning any result.
+        self.runner['version_command'] = self.runner['command']
+        self.save_config()
+        result = subprocess.run([sys.executable, str(CLI), 'run', '--cases', str(self.cases),
+            '--runner-config', str(self.config), '--runner', 'fixture',
+            '--condition', 'baseline', '--output', str(self.output)],
+            capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('--budget-usd', result.stderr)
+        self.assertFalse(self.state.exists())
+        self.assertFalse(self.output.exists())
+
     def test_allow_unmetered_keeps_unknown_cost_explicit(self):
         self.configure_responses([self.response(None)])
         result = self.run_cli('--allow-unmetered')

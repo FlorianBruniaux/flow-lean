@@ -17,6 +17,15 @@ Run every command below from the repository root (`flow-lean/`), not from
 inside `evals/`, `--cases` and `--runner-config` default to the right paths
 under `evals/` on their own.
 
+## Draft and display pilot
+
+The [style pilot](STYLE-PILOT.md) adds offline segment measurements, explicit
+spending authorization and a personal-pilot decision separate from the historical
+release gate. Its synthetic [interaction cases](interaction-cases.jsonl) are
+development examples, not held-out qualification. The
+[native worksheet](NATIVE-STYLE-CHECKS.md) starts at `NOT TESTED` on each host.
+No campaign or shared activation is implied by these tools.
+
 ## Routing scenarios
 
 The positive and negative routing corpus is bundled at
@@ -128,7 +137,11 @@ A manifest binds each condition to its actual instructions. Incompatible resumes
 fail before generation rather than silently skipping cases. Historical result
 files without this provenance remain readable by `score`, but cannot be resumed.
 
-`--budget-usd` now applies to **all attempts and conditions in one output file**,
+`--budget-usd` is required. There is no implicit spending allowance, so existing
+automation must pass an explicitly authorized total before invoking `run`.
+Validation, planning, metrics and scoring remain offline.
+
+The allowance applies to **all attempts and conditions in one output file**,
 including failed calls. It is no longer a separate allowance for each condition.
 Keep the same total budget in commands that share an output. The CLI stops at
 the reported limit; the provider-side cap remains necessary, especially when a
