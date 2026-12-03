@@ -80,7 +80,7 @@ class PilotDecisionTests(unittest.TestCase):
         self.assertEqual(sum(row['kind'] == 'draft' for row in manifest['cases']), 4)
         self.assertEqual(manifest['trials'], [1, 2])
         self.assertEqual(manifest['rule']['minimum_draft_wins'], 3)
-        self.assertEqual(manifest['arms']['candidate']['instructions'], self.candidate.read_text())
+        self.assertEqual(manifest['arms']['candidate']['instructions'], self.candidate.read_bytes().decode('utf-8'))
         self.assertEqual(manifest['arms']['candidate']['sha256'], hashlib.sha256(self.candidate.read_bytes()).hexdigest())
         self.assertEqual(len(manifest['cases_sha256']), 64)
         before = self.manifest.read_bytes()
