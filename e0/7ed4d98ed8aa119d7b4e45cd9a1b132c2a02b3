@@ -1,0 +1,83 @@
+tests/test_run_evals.py
+  s_c4643ddebd21c4::t_77842f223f9219 9-10,16,35-66
+  s_c4643ddebd21c4::t_e4a441beb745ca 17-34
+  s_c4643ddebd21c4::t_688cddb4c18c69 67-68
+README.md
+  s_c4643ddebd21c4::t_f08cc926310472 327-332
+tests/test_evaluations.py
+  s_c4643ddebd21c4::t_77842f223f9219 256-268
+scripts/prepare_style_pilot.py
+  s_c4643ddebd21c4::t_0396c6837e41db 184-198,210-214,301-302,445-452,464-471
+  s_c4643ddebd21c4::t_152dd36839ce27 15,32,203-209,215-293,345-396,400-423
+  s_c4643ddebd21c4::t_4ad0a5020a84b2 142-183,294,303-308,331-332,398,453-457
+  s_c3158f009d7319::t_6803425c45a30a 1-14,16-31,33-141,199-202,295-300,309-330,333-344,397,399,424-444,458-463
+tests/test_style_pilot.py
+  s_c4643ddebd21c4::t_8adcafc25dfb67 1-2,4-7,9-61,63-71,73-115,162-165
+  s_c4643ddebd21c4::t_12a630694d048b 62,72
+  s_c4643ddebd21c4::t_f59b9dd518d882 3,8,116-161
+evals/STYLE-PILOT.md
+  s_c4643ddebd21c4::t_6a855da5f97d02 41-46,92-98
+  s_c4643ddebd21c4::t_3cde3f9aecbea9 1-40,47-91,99,105-143
+  s_c4643ddebd21c4::t_f8571a5660980e 100-104
+scripts/pilot_decision.py
+  s_c4643ddebd21c4::t_351f06c104737e 1-8,12-15,19-61,90-173,175-176,178-179,183-212,216-235,237-239,241-259,262-264,266-272,277,279-284
+  s_c4643ddebd21c4::t_072f746d5e024e 79-85,265,273,275-276
+  s_c4643ddebd21c4::t_ac8a53e8d134d4 16-18
+  s_d34b7cf75106da::t_bdb31719b1ea98 9-11,62-78,86-89,174,177,180-182,213-215,236,240,260-261,274,278
+tests/test_response_metrics.py
+  s_c4643ddebd21c4::t_9d902043a4b61f 1-113,129-190
+  s_c4643ddebd21c4::t_d2739e1c8eaeba 114-128
+.github/workflows/plugin-load-check.yml
+  s_c4643ddebd21c4::t_f08cc926310472 28
+scripts/run_evals.py
+  s_c4643ddebd21c4::t_c1715a5e43dde1 312-314,372-374
+  s_c4643ddebd21c4::t_e4db26307c4fd4 14,60-61,70,76-79,81-83,92-96,100,104-105,325-327
+tests/test_pilot_decision.py
+  s_c4643ddebd21c4::t_68444d644fb90e 1-26,28-47,53,55-65,68-69,73-98,101-103,113-115,117-159,161-167,193-196,230-246,264,270-279
+  s_c4643ddebd21c4::t_e4a441beb745ca 116,265-269
+  s_c4643ddebd21c4::t_072f746d5e024e 197-229
+  s_c4643ddebd21c4::t_ac8a53e8d134d4 247-263
+  s_c4643ddebd21c4::t_120928901a7533 104-112
+  s_c4643ddebd21c4::t_b2a4f655a47b19 27,48-52,54,66-67,70-72,99-100,160,168-192
+evals/NATIVE-STYLE-CHECKS.md
+  s_c4643ddebd21c4::t_3cde3f9aecbea9 1-86
+evals/README.md
+  s_c4643ddebd21c4::t_3cde3f9aecbea9 20-28
+evals/interaction-cases.jsonl
+  s_c4643ddebd21c4::t_fe98c1d2b785bb 1-8
+scripts/response_metrics.py
+  s_c4643ddebd21c4::t_3eacb5dbed519f 240-241,247-248
+  s_c4643ddebd21c4::t_e753f5c2cf4bde 1-239,242-246,249-342
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e07ed4d98ed8aa119d7b4e45cd9a1b132c2a02b3",
+  "prompts": {},
+  "sessions": {
+    "s_c3158f009d7319": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "151e40ac-87e1-4d66-bd23-57defb26a2cd",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_c4643ddebd21c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bc1-62a4-7913-a9cb-1167a226db9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    },
+    "s_d34b7cf75106da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85c2cff1-a0cd-437d-8ad0-b5fa6b698a77",
+        "model": "unknown"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
