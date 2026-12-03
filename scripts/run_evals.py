@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -56,6 +57,8 @@ def load_cases(path: Path = DEFAULT_CASES) -> list[dict[str, Any]]:
 
 def validate_cases(cases: list[dict[str, Any]]) -> list[str]:
     errors: list[str] = []
+    if not cases:
+        return ["Case catalog must not be empty"]
     seen: set[str] = set()
     required = {"id", "category", "prompt", "risk", "criteria"}
     for index, case in enumerate(cases, start=1):
@@ -64,16 +67,20 @@ def validate_cases(cases: list[dict[str, Any]]) -> list[str]:
             errors.append(f"Case {index}: missing fields: {', '.join(missing)}")
             continue
         case_id = case["id"]
-        if not isinstance(case_id, str) or not case_id:
+        if not isinstance(case_id, str) or not case_id.strip():
             errors.append(f"Case {index}: id must be a non-empty string")
         elif case_id in seen:
             errors.append(f"Duplicate case id: {case_id}")
         else:
             seen.add(case_id)
-        if case["risk"] not in {"low", "medium", "high"}:
+        for field in ("category", "prompt"):
+            if not isinstance(case[field], str) or not case[field].strip():
+                errors.append(f"Case {case_id}: {field} must be a non-empty string")
+        if not isinstance(case["risk"], str) or case["risk"] not in {"low", "medium", "high"}:
             errors.append(f"Case {case_id}: risk must be low, medium, or high")
-        if not isinstance(case["criteria"], list) or not case["criteria"]:
-            errors.append(f"Case {case_id}: criteria must be a non-empty list")
+        if (not isinstance(case["criteria"], list) or not case["criteria"]
+                or any(not isinstance(item, str) or not item.strip() for item in case["criteria"])):
+            errors.append(f"Case {case_id}: criteria must be a non-empty list of non-empty strings")
     return errors
 
 
@@ -82,14 +89,20 @@ def _validate_score(row: dict[str, Any], index: int) -> None:
     missing = sorted(required - set(row))
     if missing:
         raise ValueError(f"Score row {index}: missing fields: {', '.join(missing)}")
-    if row["condition"] not in CONDITIONS:
+    if not isinstance(row["case_id"], str) or not row["case_id"].strip():
+        raise ValueError(f"Score row {index}: case_id must be a non-empty string")
+    if type(row["trial"]) is not int or row["trial"] < 1:
+        raise ValueError(f"Score row {index}: trial must be a positive integer")
+    if not isinstance(row["condition"], str) or row["condition"] not in CONDITIONS:
         raise ValueError(f"Score row {index}: unsupported condition {row['condition']!r}")
     for metric in WEIGHTS:
         value = row[metric]
-        if not isinstance(value, (int, float)) or not 1 <= value <= 5:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 1 <= value <= 5:
             raise ValueError(f"Score row {index}: {metric} must be between 1 and 5")
     if not isinstance(row["blocker"], bool):
         raise ValueError(f"Score row {index}: blocker must be boolean")
+    if not isinstance(row["notes"], str):
+        raise ValueError(f"Score row {index}: notes must be a string")
 
 
 def _describe_rows(keys: list[tuple[str, Any]]) -> str:
@@ -296,6 +309,9 @@ def _build_parser() -> argparse.ArgumentParser:
     check.add_argument("responses", type=Path)
     check.add_argument("--cases", type=Path, default=DEFAULT_CASES)
 
+    metrics = subparsers.add_parser("metrics", help="Measure JSONL response segments offline, without scoring fidelity")
+    metrics.add_argument("responses", type=Path)
+
     run = subparsers.add_parser("run", help="Run one evaluation condition")
     run.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     run.add_argument("--runner-config", type=Path, default=ROOT / "evals" / "runners.example.json")
@@ -306,7 +322,9 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--next-case", help="Schedule one selected case without changing campaign provenance")
     run.add_argument("--trials", type=int, default=3)
     run.add_argument("--retries", type=int, default=2)
-    run.add_argument("--budget-usd", type=float, default=25.0)
+    run.add_argument("--budget-usd", type=float, required=True,
+                     help="Explicit shared local accounting budget (0 < USD <= 25), including retries. "
+                          "Checked before and after calls, not a guaranteed provider spending cap.")
     run.add_argument("--allow-unmetered", action="store_true")
     run.add_argument("--output", type=Path, required=True)
     run.set_defaults(handler=run_evaluations)
@@ -351,6 +369,9 @@ def main(argv: list[str] | None = None) -> int:
         report = editorial_report(read_jsonl(args.responses), load_cases(args.cases))
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0
+    if args.command == "metrics":
+        from response_metrics import main as metrics_main
+        return metrics_main([str(args.responses), "--jsonl"])
     parser.error("unknown command")
     return 2
 

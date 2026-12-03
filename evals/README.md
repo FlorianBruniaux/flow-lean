@@ -17,6 +17,15 @@ Run every command below from the repository root (`flow-lean/`), not from
 inside `evals/`, `--cases` and `--runner-config` default to the right paths
 under `evals/` on their own.
 
+## Draft and display pilot
+
+The [style pilot](STYLE-PILOT.md) adds offline segment measurements, explicit
+spending authorization and a personal-pilot decision separate from the historical
+release gate. Its synthetic [interaction cases](interaction-cases.jsonl) are
+development examples, not held-out qualification. The
+[native worksheet](NATIVE-STYLE-CHECKS.md) starts at `NOT TESTED` on each host.
+No campaign or shared activation is implied by these tools.
+
 ## Routing scenarios
 
 The positive and negative routing corpus is bundled at
