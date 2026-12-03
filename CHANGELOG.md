@@ -6,6 +6,9 @@ All notable changes to flow-lean are documented here.
 
 ### Changed
 
+- Require an explicit `--budget-usd` for evaluation runs. Keep shared attempt
+  accounting and the existing public release gate, with stricter case and score
+  validation.
 - Sync Layer 1 with Ponytail 5.2.0: scope check before writing, codebase
   reuse as its own rung, finish every caller and test the change breaks,
   root-cause bug fixes in shared code, and an explicit never-cut list.
@@ -23,6 +26,14 @@ All notable changes to flow-lean are documented here.
 
 ### Added
 
+- Offline response measurements for annotated drafts, assistant prose, code,
+  quotations, schemas and ambiguous text. Empty and incomplete responses remain
+  visible, and word counts do not claim factual fidelity or model savings.
+- A separate personal-pilot decision bound to frozen cases, instructions,
+  response files and human annotations, with complete paired evidence required.
+- Eight synthetic French development cases, a native-host verification worksheet
+  and an inert dual-host candidate builder with scoped diffs and review digests.
+
 - An English README overview infographic with a public generation brief,
   source-linked fact inventory and image provenance. Keep the Mermaid
   response diagram and ASCII fallback as editable technical references.
@@ -30,6 +41,12 @@ All notable changes to flow-lean are documented here.
 - Five regression cases for the synced rules: obsolete versus unrelated
   comments, debug spiral with and without available evidence, codebase
   reuse, and caller scope (30 cases total).
+
+### Fixed
+
+- Pin the Python 3.9 CI job to Ubuntu 22.04 and let matrix jobs finish
+  independently. Preserve exact Windows line endings in instruction-provenance
+  assertions.
 
 ## [0.3.3] - 2026-09-27
 

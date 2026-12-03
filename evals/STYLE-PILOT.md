@@ -44,6 +44,23 @@ For response JSONL, the existing harness exposes the same offline measurement:
 python3 scripts/run_evals.py metrics /path/to/saved-responses.jsonl
 ```
 
+Each JSONL object requires `response`. Existing fields such as `case_id`,
+`condition` and `trial` are preserved as metadata. For an explicitly identified
+draft, add source annotations with half-open Python Unicode character offsets,
+not UTF-8 bytes or UTF-16 units. This synthetic example spans all 21 source
+characters, including its quote marker and newline:
+
+```json
+{"case_id":"offline-example","trial":1,"condition":"candidate","response":"> Les tests passent.\n","annotations":[{"start":0,"end":21,"kind":"draft","unwrap_blockquote":true}]}
+```
+
+The draft's content view is `Les tests passent.` followed by the newline. Its
+source text stays unchanged. `fidelity` and `cost` remain `NOT_MEASURED`.
+Annotations are human attribution, not proof that the facts are true. For a
+declared schema response use `output_schema: true`, and for known truncation use
+`truncated: true`. Invalid offsets, overlapping annotations and malformed JSON
+fail without a partial batch report.
+
 Apply three separate measures:
 
 | Measure | Unit | Interpretation |
