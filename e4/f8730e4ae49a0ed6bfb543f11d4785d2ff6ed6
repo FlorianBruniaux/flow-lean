@@ -1,0 +1,25 @@
+evals/STYLE-PILOT.md
+  s_c4643ddebd21c4::t_30e7e5927d00f3 47-63
+CHANGELOG.md
+  s_c4643ddebd21c4::t_8cbb918300123e 45-49
+  s_c4643ddebd21c4::t_30e7e5927d00f3 9-11,29-36
+  s_c4643ddebd21c4::t_6de605779f8120 50
+evals/README.md
+  s_c4643ddebd21c4::t_30e7e5927d00f3 140-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4f8730e4ae49a0ed6bfb543f11d4785d2ff6ed6",
+  "prompts": {},
+  "sessions": {
+    "s_c4643ddebd21c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bc1-62a4-7913-a9cb-1167a226db9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
