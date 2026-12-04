@@ -1,0 +1,25 @@
+tests/test_evaluations.py
+  s_c4643ddebd21c4::t_fe9761ec33e155 132-197
+scripts/eval_runtime.py
+  s_c4643ddebd21c4::t_1523ef8eb4707d 170-171
+scripts/run_evals.py
+  s_c4643ddebd21c4::t_1523ef8eb4707d 249-250,325-326
+evals/README.md
+  s_c4643ddebd21c4::t_4e7a0700317230 140-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b4f889794c9f2283c1301679c0f95233d375cdfd",
+  "prompts": {},
+  "sessions": {
+    "s_c4643ddebd21c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bc1-62a4-7913-a9cb-1167a226db9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
