@@ -137,6 +137,16 @@ A manifest binds each condition to its actual instructions. Incompatible resumes
 fail before generation rather than silently skipping cases. Historical result
 files without this provenance remain readable by `score`, but cannot be resumed.
 
+For a complete first pass before repetitions, keep the full planned `--trials`
+value and select one trial with `--next-trial`. Combine it with `--next-case`
+to schedule one case/condition/trial at a time. Both selectors leave the planned
+matrix and provenance unchanged. The caller's frozen schedule determines order
+across conditions; the selector does not enforce that every first trial exists
+before a second trial can run. Selecting a completed unit is an idempotent resume.
+An invalid trial is rejected before the version command or provider starts.
+Keep the same output and total budget for all scheduled units. A partial matrix
+does not become complete because a selected invocation finished successfully.
+
 `--budget-usd` is required. There is no implicit spending allowance, so existing
 automation must pass an explicitly authorized total before invoking `run`.
 Validation, planning, metrics and scoring remain offline.
