@@ -167,6 +167,8 @@ def execute(args, cases, runner, instructions, prompts, parse_response, read_jso
                 append(output, row)
         done = {(row['case_id'], row['trial'], row['condition']) for row in successes.values()}
         for trial in range(1, args.trials + 1):
+            if args.next_trial is not None and trial != args.next_trial:
+                continue
             for case in cases:
                 key = (case['id'], trial, args.condition)
                 if case['id'] not in selected or key in done:

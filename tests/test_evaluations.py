@@ -129,6 +129,72 @@ sys.exit(row.get('exit', 0))
         self.assertNotEqual(invalid.returncode, 0)
         self.assertEqual(len(self.rows(self.state)), 3)
 
+    def test_trial_selector_allows_complete_first_pass_before_repetitions(self):
+        case = self.rows(self.cases)[0]
+        self.cases.write_text(json.dumps(case) + '\n' +
+                              json.dumps({**case, 'id': 'two', 'prompt': 'second case'}) + '\n')
+        for trial in (1, 2):
+            for case_id, condition in [('two', 'candidate'), ('one', 'baseline'),
+                                       ('one', 'candidate'), ('two', 'baseline')]:
+                result = self.run_cli('--trials', '2', '--next-case', case_id,
+                                      '--next-trial', str(trial), condition=condition)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        rows = self.rows(self.output)
+        self.assertEqual([(r['case_id'], r['condition'], r['trial']) for r in rows], [
+            ('two', 'candidate', 1), ('one', 'baseline', 1),
+            ('one', 'candidate', 1), ('two', 'baseline', 1),
+            ('two', 'candidate', 2), ('one', 'baseline', 2),
+            ('one', 'candidate', 2), ('two', 'baseline', 2)])
+        self.assertEqual(len({r['run_fingerprint'] for r in rows}), 1)
+        manifest = json.loads(Path(str(self.output) + '.manifest.json').read_text())
+        self.assertEqual(manifest['context']['trials'], 2)
+        calls = self.rows(self.state)
+        self.assertEqual(len(calls), 8)
+        self.assertEqual(calls[0]['args'][1], '1.0000')
+        self.assertEqual(calls[-1]['args'][1], '0.3000')
+        self.assertEqual(self.run_cli('--trials', '2', '--next-case', 'two',
+                                     '--next-trial', '1').returncode, 0)
+        changed = self.run_cli('--trials', '3', '--next-trial', '1')
+        self.assertNotEqual(changed.returncode, 0)
+        self.assertIn('provenance', changed.stderr.lower())
+        self.assertEqual(len(self.rows(self.state)), 8)
+
+    def test_invalid_trial_selector_stops_before_version_or_provider_command(self):
+        version_marker = self.dir / 'version-was-called'
+        self.runner['version_command'] = [sys.executable, '-c',
+            f"from pathlib import Path; Path({str(version_marker)!r}).write_text('called'); print('fixture')"]
+        self.save_config()
+        for trial in ('0', '-1', '3', 'not-an-integer'):
+            with self.subTest(trial=trial):
+                result = self.run_cli('--trials', '2', '--next-trial', trial)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('next-trial', result.stderr)
+                self.assertFalse(version_marker.exists())
+                self.assertFalse(self.state.exists())
+
+    def test_selected_trial_retries_share_cost_and_resume_without_replay(self):
+        self.configure_responses([self.response(0.2, exit=1), self.response(0.1)])
+        result = self.run_cli('--trials', '2', '--next-trial', '2',
+                              '--retries', '1', '--budget-usd', '0.5')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([(r['case_id'], r['trial']) for r in self.rows(self.output)],
+                         [('one', 2)])
+        self.assertEqual(self.rows(self.state)[1]['args'][1], '0.3000')
+        resumed = self.run_cli('--trials', '2', '--next-trial', '2', '--budget-usd', '0.5')
+        self.assertEqual(resumed.returncode, 0, resumed.stderr)
+        self.assertEqual(len(self.rows(self.state)), 2)
+        finished = [r for r in self.rows(Path(str(self.output) + '.attempts.jsonl'))
+                    if r['event'] == 'finished']
+        self.assertEqual([(r['trial'], r['cost_usd']) for r in finished], [(2, 0.2), (2, 0.1)])
+
+    def test_trial_selector_cannot_bypass_an_unknown_attempt_cost(self):
+        self.configure_responses([self.response(None, exit=1), self.response()])
+        self.assertNotEqual(self.run_cli('--trials', '2', '--next-trial', '1').returncode, 0)
+        result = self.run_cli('--trials', '2', '--next-trial', '2')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('UNKNOWN', result.stderr)
+        self.assertEqual(len(self.rows(self.state)), 1)
+
     def test_resume_rejects_changed_model_and_corpus(self):
         self.assertEqual(self.run_cli().returncode, 0)
         self.runner['model'] = 'other-model'

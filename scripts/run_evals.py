@@ -246,6 +246,8 @@ def run_evaluations(args: argparse.Namespace) -> int:
     selected = set(args.case or [case["id"] for case in cases])
     if args.next_case is not None and args.next_case not in selected:
         raise ValueError("--next-case must belong to the selected campaign cases")
+    if args.next_trial is not None and not 1 <= args.next_trial <= args.trials:
+        raise ValueError("--next-trial must be between 1 and --trials")
     config = json.loads(args.runner_config.read_text(encoding="utf-8"))
     runner = config[args.runner]
     response_format = runner.get("response_format", "text")
@@ -320,6 +322,8 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--condition-skill", type=Path)
     run.add_argument("--case", action="append")
     run.add_argument("--next-case", help="Schedule one selected case without changing campaign provenance")
+    run.add_argument("--next-trial", type=int,
+                     help="Schedule one trial within --trials without changing campaign provenance")
     run.add_argument("--trials", type=int, default=3)
     run.add_argument("--retries", type=int, default=2)
     run.add_argument("--budget-usd", type=float, required=True,
