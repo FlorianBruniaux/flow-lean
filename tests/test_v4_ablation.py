@@ -116,6 +116,28 @@ class AblationPreparationTests(unittest.TestCase):
             matrix=out/'matrix.jsonl';matrix.write_text(matrix.read_text()+'{}\n')
             with self.assertRaises(ValueError):p.verify_plan(out)
 
+    def test_public_skill_and_frozen_pr_are_pinned_separately(self):
+        p = self.planner()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'repo'
+            for name in p.SOURCES:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / name, target)
+            frozen = p.PRIOR / 'candidate.md'
+            public = 'skills/flow-lean/SKILL.md'
+            out = Path(tmp) / 'plan'
+            p.prepare(out, root=root)
+            self.assertEqual((out / 'conditions/pr2_full.md').read_bytes(), (ROOT / frozen).read_bytes())
+            self.assertEqual((out / 'sources' / public).read_bytes(), (ROOT / public).read_bytes())
+            for name, message in [(public, 'Public skill drifted'), (frozen, 'Frozen comparator changed')]:
+                with self.subTest(name=name):
+                    target = root / name
+                    target.write_bytes(target.read_bytes() + b'changed')
+                    with self.assertRaisesRegex(ValueError, message):
+                        p.prepare(Path(tmp) / 'invalid', root=root)
+                    shutil.copyfile(ROOT / name, target)
+
     def test_windows_checkout_newlines_keep_source_bytes_but_same_instructions(self):
         p=self.planner()
         with tempfile.TemporaryDirectory() as tmp:

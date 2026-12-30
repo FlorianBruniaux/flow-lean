@@ -24,6 +24,8 @@ SOURCES = [
     'skills/flow-lean/references/rollback.md', 'skills/flow-lean/scripts/rollback_reference.py',
     *[str(PRIOR / name) for name in ('candidate.md','comparator.md','cases.jsonl','manifest.json')],
 ]
+# The public skill can evolve independently of the archived PR experiment.
+PUBLIC_SKILL_SHA256 = '2f34008c1ae081977ce99f97f2db52574f34eb4a8f712dceb385ee8f4b089f7f'
 PINNED = {'pr2_full':'6f393a7eb7dbb7d99cd048257b7607cac4225a551526aba94c7de68098f21fe5',
           'comparator':'b592b638b5c43898463302b8816a1e5019821a373a74d9fa2c36daf8713b4bac'}
 
@@ -56,8 +58,9 @@ def prepare(output, *, root=ROOT, seed=20261024):
     for name,checksum in PINNED.items():
         if sha(arms[name].encode()) != checksum:
             raise ValueError('Frozen comparator changed: '+name)
-    if sources['skills/flow-lean/SKILL.md'].decode('utf-8').replace('\r\n','\n') != arms['pr2_full']:
-        raise ValueError('Public candidate drifted from the tested PR revision')
+    public = sources['skills/flow-lean/SKILL.md'].replace(b'\r\n', b'\n')
+    if sha(public) != PUBLIC_SKILL_SHA256:
+        raise ValueError('Public skill drifted from its pinned revision')
     arms['v4'] = candidate
     arms.update({f'v4_without_{g}':render(spec,g) for g in GROUPS})
     cases = [json.loads(l) for l in sources['evals/ablation-v4-cases.jsonl'].decode().splitlines()]

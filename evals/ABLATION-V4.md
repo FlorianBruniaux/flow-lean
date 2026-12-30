@@ -4,7 +4,7 @@ Status: **PREPARED_NOT_RUN**. Provider calls: 0. Authorized budget: $0. Model: U
 
 ## Candidate scope
 
-The experimental source is `evals/candidates/v4-groups.json`; `minimal-v4.md` is its checked rendering. The public `skills/flow-lean/SKILL.md` and installed Claude/Codex skills remain unchanged. The preparer builds a disposable installable package from the rendered candidate plus the repository's unchanged routing corpus and bounded rollback resources. Routing checks use disposable dual-host projections and caches, never the live shared installation.
+The experimental source is `evals/candidates/v4-groups.json`; `minimal-v4.md` is its checked rendering. The preparer checks `skills/flow-lean/SKILL.md` against its own `PUBLIC_SKILL_SHA256` after normalizing CRLF. Update that pin when the public skill changes. The `pr2_full` arm always uses the separately pinned historical candidate. The preparer builds a disposable installable package from the rendered candidate plus the repository's unchanged routing corpus and bounded rollback resources. Routing checks use disposable dual-host projections and caches, never the live shared installation.
 
 The fixed core preserves source actors, modality and evidence; consequential authorization; protected diagnostics; unrelated/concurrent work; and rollback preimages, trusted postimages, writer exclusion, refusal, receipts and verification. Compatibility controls and footer behavior are also identical across the five v4 conditions. These safeguards are not variables in this experiment. Static construction proves their retention, not model adherence.
 
