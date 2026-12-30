@@ -250,8 +250,9 @@ Commands: `skills footer on|off|status`. The toggle lasts for the current
 session only. `normal mode` changes response density, not this footer setting.
 
 The active Flow Lean style counts as `flow-lean` applied. Keep the footer for
-requests such as "briefly" or "only the result". Omit it only after an explicit
-`skills footer off` or when a machine-enforced output schema forbids extra text.
+a general brevity request such as "briefly". Exclude it from sentence counts.
+Omit it for exact-output requests, standalone drafts, machine-enforced
+schemas that forbid extra text, or an explicit `skills footer off`.
 
 - Include a skill only when the root agent loaded its full instructions and
   applied them during the turn. Order by first use and deduplicate.

@@ -229,7 +229,8 @@ It also adds:
 - stable handles such as `D1` and `R1` when later replies need to target one
   decision or risk;
 - an optional `Skills used: ...` footer, enabled by default and disabled with
-  `skills footer off`;
+  `skills footer off`. Exact-output requests, standalone drafts and strict
+  schemas that forbid extra text also suppress it.
 - review-depth separation: short output never means shallow verification, and
   independent review is recommended only when it could change the decision;
 - voice separation: the assistant speaks for itself; a message drafted for
