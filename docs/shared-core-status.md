@@ -9,6 +9,12 @@ any installation. It covers Florian's personal Claude/Codex configuration. The
 public plugin, that installed integration and experimental candidates are distinct
 artifacts.
 
+Follow-up: the separate [Claude silent-read comparison](../evals/results/claude-silent-reads.md)
+isolates the style overlay on the retained core. It gains 4.72% visible words,
+with unchanged final length, and does not qualify activation. The two shared
+candidates described below remain rejected. The [D/G regression checks](../evals/STATUS-GUARDS.md)
+now cover their observed failures and additional synthetic mutations.
+
 ## What was delivered
 
 [`ai-agents` PR #23](https://github.com/FlorianBruniaux/ai-agents/pull/23) merged

@@ -6,6 +6,9 @@ All notable changes to flow-lean are documented here.
 
 ### Documentation
 
+- Record the separate Claude silent-read experiment: 4.72% visible-word reduction,
+  unchanged final length, no activation, and a disclosed corrected permission
+  probe replacing the unstarted progress lane within the 14-response cap.
 - Distinguish the public full skill from the separately merged and installed
   personal short-core integration in `ai-agents` PR #23. Record its footer-off
   default without changing the public skill's footer-on default.
@@ -37,6 +40,10 @@ All notable changes to flow-lean are documented here.
   the user.
 
 ### Added
+
+- Bounded D/G status checks with four synthetic case specifications, 16 retained
+  native regression sections and 23 test methods. Require review beyond the
+  matcher and retain the original findings when fixing lexical false negatives.
 
 - Offline response measurements for annotated drafts, assistant prose, code,
   quotations, schemas and ambiguous text. Empty and incomplete responses remain

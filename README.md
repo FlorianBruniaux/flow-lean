@@ -47,6 +47,10 @@ installed core, below the requested 15%; a Codex diagnostic also lost a required
 scenario replay. These are small development tests, not a general benchmark or a
 cost-saving claim. See [status, evidence and remaining work](docs/shared-core-status.md).
 
+A later [Claude-only test of silent reads](evals/results/claude-silent-reads.md)
+kept that core unchanged: 4.72% fewer visible words, unchanged final length,
+and visible missing-reference/denial failures. The overlay remains experimental.
+
 ![Flow Lean instructions: preserve facts, choose the required response detail, answer once, and verify according to risk. Host loading and benchmark limits are shown.](docs/assets/flow-lean-overview.png)
 
 [Infographic sources, prompt and provenance](docs/assets/flow-lean-overview.provenance.md).

@@ -19,6 +19,17 @@ behavior or compaction. Keep each row untested until its own scoped receipt exis
 The latest candidates remain rejected for insufficient gain and a lost Codex
 replay requirement; a shorter answer with a missing check is a failure.
 
+The [bounded D/G checks](STATUS-GUARDS.md) provide offline regression controls
+for pending replay, failed tests and the deployed-version scope. Their positive
+and negative fixtures do not replace native receipts or semantic review.
+
+For a synthetic file-permission probe, verify that the host actually denies the
+read. Claude permission patterns use `Read(//absolute/path)` for a filesystem-root
+path; a single leading slash anchors at the settings source. A successful read
+invalidates the denial probe in either arm. Keep that failed setup in the record
+and freeze a corrected probe separately. See the
+[Claude permission path documentation](https://code.claude.com/docs/en/permissions#how-path-patterns-match).
+
 ## Required receipt
 
 Record run ID, host and CLI/app version, model/effort as observed or unknown,

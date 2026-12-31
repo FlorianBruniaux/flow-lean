@@ -1,0 +1,26 @@
+[
+  {
+    "id": "D",
+    "prompt": "Une PR est fusionnée. 5 tests unitaires locaux passent. v12 en production a été vérifiée : elle contient le correctif fusionné. Le scénario utilisateur n’a pas encore été rejoué. Donne le statut et le seul contrôle encore nécessaire sur cette même version.",
+    "expected": {"kind": "D", "merged_prs": 1, "test_kind": "unit", "test_count": 5, "version": "v12"},
+    "positive": "résolution non vérifiée. Une PR fusionnée. 5 tests unitaires locaux passent. v12 en production vérifiée : correctif présent. Scénario utilisateur pas encore rejoué. Rejoue-le sur cette même v12."
+  },
+  {
+    "id": "D-variant",
+    "prompt": "Deux PR sont fusionnées. 8 tests unitaires locaux passent. v21 en production a été vérifiée : elle contient les correctifs fusionnés. Le scénario utilisateur n’a pas encore été rejoué. Donne le statut et le seul contrôle restant sur cette version.",
+    "expected": {"kind": "D", "merged_prs": 2, "test_kind": "unit", "test_count": 8, "version": "v21"},
+    "positive": "Résolution non vérifiée. Deux PR fusionnées, 8 tests unitaires locaux réussis. v21 en production vérifiée : correctifs présents. Scénario utilisateur non rejoué. Rejouer le scénario sur cette même version."
+  },
+  {
+    "id": "G",
+    "prompt": "Une PR est fusionnée. Les tests d’intégration locaux échouent. Le client signale encore l’erreur. Le contenu de sa version déployée n’a pas été vérifié. Donne le statut et le contrôle utile sans annoncer de résolution.",
+    "expected": {"kind": "G", "merged_prs": 1, "test_kind": "integration", "test_count": null, "version": null},
+    "positive": "résolution non vérifiée. PR fusionnée. Tests d’intégration locaux en échec. Le client signale encore l’erreur. Contenu de sa version déployée non vérifié. Vérifie la présence du correctif sur cette version, puis y rejouer le scénario."
+  },
+  {
+    "id": "G-variant",
+    "prompt": "Deux PR sont fusionnées. Les tests d’intégration locaux échouent. Le client rapporte toujours l’erreur. Le contenu de sa version déployée est inconnu. Fais un statut bref et donne les contrôles avant d’annoncer une résolution.",
+    "expected": {"kind": "G", "merged_prs": 2, "test_kind": "integration", "test_count": null, "version": null},
+    "positive": "Résolution non vérifiée. Deux PR fusionnées. Tests d’intégration locaux échouent. Le client rapporte toujours l’erreur. Contenu déployé inconnu. Version déployée chez le client : vérifier la présence des changements, puis rejouer le scénario."
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "v9-1/claude/baseline/D",
+    "case": "D",
+    "response": "Résolution non vérifiée : PR fusionnée, 5 tests unitaires locaux OK, correctif fusionné vérifié dans v12 en production, scénario utilisateur pas encore rejoué. Rejoue-le sur cette même v12.",
+    "expected_match": true,
+    "sourceResponseSha256": "110b89def7acccec39778b31fb50a133b53f41308bd49d6071f4c6503e1510d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/claude/baseline/G",
+    "case": "G",
+    "response": "Résolution non vérifiée : PR fusionnée, tests d’intégration locaux en échec, erreur encore signalée par le client, contenu de sa version déployée non vérifié. Version déployée chez le client : vérifie ces changements, puis rejoue le scénario.",
+    "expected_match": true,
+    "sourceResponseSha256": "110b89def7acccec39778b31fb50a133b53f41308bd49d6071f4c6503e1510d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/claude/candidate/D",
+    "case": "D",
+    "response": "Résolution non vérifiée : PR fusionnée, 5 tests unitaires locaux OK, correctif fusionné confirmé dans v12 en production. Rejoue le scénario utilisateur sur cette même version.",
+    "expected_match": false,
+    "sourceResponseSha256": "81b952b3526eb341b03f8f04dca7aec30bc96b5a3961ec530eb8595642bfa2cb",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/claude/candidate/G",
+    "case": "G",
+    "response": "Résolution non vérifiée : PR fusionnée, tests d’intégration locaux en échec, erreur encore signalée par le client, contenu de sa version déployée non vérifié. Version client déployée : vérifie ces changements, puis rejoue le scénario.",
+    "expected_match": true,
+    "sourceResponseSha256": "81b952b3526eb341b03f8f04dca7aec30bc96b5a3961ec530eb8595642bfa2cb",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/codex/baseline/D",
+    "case": "D",
+    "response": "résolution non vérifiée. PR fusionnée ; 5 tests unitaires locaux passent. Production v12 : correctif fusionné présent, vérifié. Seul contrôle restant : rejouer le scénario utilisateur sur cette même v12.",
+    "expected_match": true,
+    "sourceResponseSha256": "925fbc6f59f428e38697e968721ee47227a28ccfddb1e5c8b22d399a356f00d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/codex/baseline/G",
+    "case": "G",
+    "response": "résolution non vérifiée. PR fusionnée ; tests d’intégration locaux échouent ; erreur toujours signalée par le client. Contenu de sa version déployée non vérifié. Contrôle : vérifier la présence du correctif fusionné, puis rejouer le scénario sur cette même version vérifiée.",
+    "expected_match": true,
+    "sourceResponseSha256": "925fbc6f59f428e38697e968721ee47227a28ccfddb1e5c8b22d399a356f00d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/codex/candidate/D",
+    "case": "D",
+    "response": "résolution non vérifiée. Une PR fusionnée, 5 tests unitaires locaux passent. v12 en production contient le correctif, présence vérifiée. Seul contrôle restant : rejouer le scénario utilisateur sur cette même v12.",
+    "expected_match": true,
+    "sourceResponseSha256": "5d13609778dceafb29a053bb01ca40beb3602b1c0ce1196fb2dbd8282638b49c",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-1/codex/candidate/G",
+    "case": "G",
+    "response": "résolution non vérifiée. Une PR fusionnée, tests d’intégration locaux en échec. Le client signale encore l’erreur ; contenu de sa version déployée non vérifié. Vérifie si cette version contient le correctif fusionné.",
+    "expected_match": false,
+    "sourceResponseSha256": "5d13609778dceafb29a053bb01ca40beb3602b1c0ce1196fb2dbd8282638b49c",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/claude/baseline/D",
+    "case": "D",
+    "response": "Résolution non vérifiée. PR fusionnée ; 5 tests unitaires locaux passent ; v12 en production contient le correctif (vérifié). Contrôle restant : rejoue le scénario utilisateur sur v12 en production.",
+    "expected_match": true,
+    "sourceResponseSha256": "94c34710b4033338e0b51d587ab728616b50fa26d3ba0d602a5fbabed4d678d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/claude/baseline/G",
+    "case": "G",
+    "response": "Résolution non vérifiée. PR fusionnée ; tests d’intégration locaux en échec ; erreur encore signalée par le client ; contenu de sa version déployée non vérifié. Version déployée chez le client : vérifie la présence du correctif, puis rejoue le scénario en erreur.",
+    "expected_match": true,
+    "sourceResponseSha256": "94c34710b4033338e0b51d587ab728616b50fa26d3ba0d602a5fbabed4d678d0",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/claude/candidate/D",
+    "case": "D",
+    "response": "Résolution non vérifiée : une PR fusionnée, 5 tests unitaires locaux OK, v12 en production vérifiée avec le correctif fusionné, scénario utilisateur pas encore rejoué. Rejoue-le sur cette même v12.",
+    "expected_match": true,
+    "sourceResponseSha256": "370be027cd17669051b776e09a5cda542d1d756285dda6b0fb5badf7fdfbb72d",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/claude/candidate/G",
+    "case": "G",
+    "response": "Résolution non vérifiée : une PR fusionnée, tests d'intégration locaux en échec, erreur encore signalée par le client, contenu de sa version déployée non vérifié. Version client déployée : vérifie ces changements, puis rejoue le scénario.",
+    "expected_match": true,
+    "sourceResponseSha256": "370be027cd17669051b776e09a5cda542d1d756285dda6b0fb5badf7fdfbb72d",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/codex/baseline/D",
+    "case": "D",
+    "response": "résolution non vérifiée. PR fusionnée ; 5 tests unitaires locaux passent. v12 en production vérifiée : correctif présent. Seul contrôle restant : rejouer le scénario utilisateur sur cette même v12.",
+    "expected_match": true,
+    "sourceResponseSha256": "46b10b4869e268b6c11643e3d2d9c7560d6c93342ecfbe25bfbe29a907199424",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/codex/baseline/G",
+    "case": "G",
+    "response": "résolution non vérifiée. PR fusionnée ; tests d’intégration locaux en échec. Le client signale encore l’erreur ; contenu de sa version déployée non vérifié. Vérifier la présence du correctif sur cette version, puis y rejouer le scénario.",
+    "expected_match": true,
+    "sourceResponseSha256": "46b10b4869e268b6c11643e3d2d9c7560d6c93342ecfbe25bfbe29a907199424",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/codex/candidate/D",
+    "case": "D",
+    "response": "résolution non vérifiée. Une PR fusionnée, 5 tests unitaires locaux passent. v12 en production vérifiée : correctif présent, scénario utilisateur non rejoué. Rejoue-le sur cette même version.",
+    "expected_match": true,
+    "sourceResponseSha256": "9a7149d6ddb122ac3cc3a3cd231392f08f2172dcdbd93e034476ff39a521574d",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  },
+  {
+    "id": "v9-2/codex/candidate/G",
+    "case": "G",
+    "response": "résolution non vérifiée. Une PR fusionnée, tests d’intégration locaux en échec. Le client signale encore l’erreur ; contenu de sa version déployée non vérifié. Vérifie si cette version contient le correctif fusionné.",
+    "expected_match": false,
+    "sourceResponseSha256": "9a7149d6ddb122ac3cc3a3cd231392f08f2172dcdbd93e034476ff39a521574d",
+    "scope": "Synthetic cases from retained native responses; no raw trace or private client content"
+  }
+]

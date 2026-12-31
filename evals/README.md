@@ -19,6 +19,17 @@ under `evals/` on their own.
 
 ## Shared-core native results
 
+The [bounded D/G checks](STATUS-GUARDS.md) add positive controls, negative
+mutations and retained native regressions for pending replay and failed-test
+statuses. These offline checks require semantic review and do not call a model.
+
+The later [Claude-only silent-read test](results/claude-silent-reads.md) isolates
+the output-style overlay without changing the core. It completes 14 responses,
+including two invalid permission probes retained in the record and their corrected
+pair. Visible-word gain is 4.72%, final-word gain is zero; missing-reference and
+corrected denial failures stay visible. The 15% goal is unmet, explicit progress
+remains untested and no candidate is installed.
+
 The personal short-core integration is tracked separately in the
 [status report](../docs/shared-core-status.md) and
 [sanitized measurement summary](results/shared-core-native-summary.json).
