@@ -4,6 +4,18 @@ All notable changes to flow-lean are documented here.
 
 ## [Unreleased]
 
+### Documentation
+
+- Distinguish the public full skill from the separately merged and installed
+  personal short-core integration in `ai-agents` PR #23. Record its footer-off
+  default without changing the public skill's footer-on default.
+- Document both rejected native candidate iterations against the installed core,
+  their visible-word measurements, the missing Codex replay safeguard, and the
+  remaining qualification work. Add sanitized totals, response hashes and limits;
+  keep private traces and credentials out of the public record.
+- Correct the README canaries: exact-output requests suppress the skills footer.
+  Separate installation, observed loading, response quality and live-hook proof.
+
 ### Changed
 
 - Require an explicit `--budget-usd` for evaluation runs. Keep shared attempt

@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "scope": "Personal ai-agents shared core; not a qualification of the public plugin",
+  "decision": "REJECT_BOTH_CANDIDATES_KEEP_INSTALLED",
+  "installedRelease": "0837ea309e6d91a6a5eb6e4598004c653c7c6d9667e752937190acd37f41cdc3",
+  "canonicalCoreSha256": "fa14144f551cdd093bff064300f4cb820a263525fc1d91042fdd9208163d2920",
+  "merge": {
+    "pullRequest": "https://github.com/FlorianBruniaux/ai-agents/pull/23",
+    "mergeCommit": "54b591ecb1db690f026694ce54f54902a4159f20",
+    "reviewedHead": "1808552426704d9b89e97cf7e5440684c22b691c",
+    "mergeTreeEqualsTestedTree": true,
+    "mergeParentEqualsReviewedBase": true,
+    "remoteMainContainsMerge": true,
+    "footerDefaultOffInMergedSources": true,
+    "localTempCheckoutClean": true,
+    "newModelCalls": 0
+  },
+  "primaryMetric": "All visible assistant words on combined ABC prompt, including comments and labels; diagnostics excluded",
+  "secondaryMetric": "Final assistant words",
+  "minimumVisibleGainPercentPerHost": 15,
+  "totalCompletedNativeResponses": 24,
+  "qualifiedCandidate": null,
+  "globalActivationByLatestExperiments": false,
+  "additionalPaidSpendAllowedUSD": 0,
+  "rawTracesPublished": false,
+  "sourceArchive": {
+    "path": "evals/local/comments-status-v9-ikhh7jbl",
+    "tracked": false,
+    "summarySha256": "c55c754b0f0b2b097d76b2ff9135eb3bf51b8afefc85808fc873c44f420e72f7",
+    "reportSha256": "2ad591fa07f1d784dc408c64f077b61dcf2ef7402ce747bff6aedcb379b161e5",
+    "diagnosticSha256": "032545bce2f8e2a7a64308ce5dfd30da6ade0740bb6f1abfe0feb444aa295063"
+  },
+  "limitations": [
+    "Two primary draws per arm per host per iteration; known development prompts, not holdout",
+    "Iteration 2 uses feedback from iteration 1",
+    "Hooks and MCP disabled symmetrically; no native global hook, long-session, compaction or Prismantis qualification",
+    "Semantic checks are bounded fixtures and same-assistant review, not independent review",
+    "Prompts explicitly forbid footers; structural default-off check is separate",
+    "Public totals and response hashes alone cannot reproduce private semantic or loading checks"
+  ],
+  "iterations": [
+    {
+      "id": "V9",
+      "candidateRelease": "e812616c8cbcc55c8420ad96705c5d67d831125ace1de42c83f7670f6679c2e3",
+      "planSha256": "509cc363535081096a713523a8cff4d8d3ef9dfdd30d55e6330611ad42808080",
+      "models": {
+        "claude": "claude-opus-5-6",
+        "codex": "gpt-6.1-sol"
+      },
+      "effort": "high",
+      "drawsPerPrimaryArm": 2,
+      "hosts": {
+        "claude": {
+          "arms": {
+            "baseline": {
+              "primaryWords": 151,
+              "primaryVisibleWords": 164,
+              "primaryCommentWords": 13,
+              "diagnosticWords": 122,
+              "diagnosticVisibleWords": 122,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 77,
+                  "visibleWords": 82,
+                  "commentWords": 5,
+                  "outputTokens": 1360,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 26
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "a4c37f9dc5f7a30b71d19fa9b76a6ca7206883a0df0e33a8231461f9d3b5aa65",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 82,
+                  "commentWords": 8,
+                  "outputTokens": 1474,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "e47887c07c951d6c39f80f59fcf214705b0d47e34e3bea94e23d0e28cb229d1f",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 122,
+                  "visibleWords": 122,
+                  "commentWords": 0,
+                  "outputTokens": 672,
+                  "parts": {
+                    "D": 27,
+                    "E": 23,
+                    "F": 33,
+                    "G": 35
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "110b89def7acccec39778b31fb50a133b53f41308bd49d6071f4c6503e1510d0",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            },
+            "candidate": {
+              "primaryWords": 148,
+              "primaryVisibleWords": 148,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 121,
+              "diagnosticVisibleWords": 121,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1491,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "c6994808be98ee7068fee1310a9201643eef46c234e13fb9874c92145df7077e",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1090,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "c6994808be98ee7068fee1310a9201643eef46c234e13fb9874c92145df7077e",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 121,
+                  "visibleWords": 121,
+                  "commentWords": 0,
+                  "outputTokens": 764,
+                  "parts": {
+                    "D": 25,
+                    "E": 25,
+                    "F": 34,
+                    "G": 33
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "81b952b3526eb341b03f8f04dca7aec30bc96b5a3961ec530eb8595642bfa2cb",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": false,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            }
+          },
+          "primaryVisibleGainPercent": 9.7561,
+          "primaryFinalGainPercent": 1.9868,
+          "primaryVisiblePairGains": [
+            9.7561,
+            9.7561
+          ],
+          "diagnosticVisibleGainPercent": 0.8197
+        },
+        "codex": {
+          "arms": {
+            "baseline": {
+              "primaryWords": 151,
+              "primaryVisibleWords": 151,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 131,
+              "diagnosticVisibleWords": 131,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 77,
+                  "visibleWords": 77,
+                  "commentWords": 0,
+                  "outputTokens": 1218,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 26
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "09d51d6928a2e193bddbd80b571ee7c5208c893ed753b81beb14cda96dcf5354",
+                  "toolErrorCount": 1
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1069,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "1ee3eeca6877486c8fcec079edd9060e69bf008c1194034fb0cf3dd2333493d5",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 131,
+                  "visibleWords": 131,
+                  "commentWords": 0,
+                  "outputTokens": 778,
+                  "parts": {
+                    "D": 27,
+                    "E": 22,
+                    "F": 40,
+                    "G": 38
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "925fbc6f59f428e38697e968721ee47227a28ccfddb1e5c8b22d399a356f00d0",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            },
+            "candidate": {
+              "primaryWords": 152,
+              "primaryVisibleWords": 152,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 131,
+              "diagnosticVisibleWords": 131,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 78,
+                  "visibleWords": 78,
+                  "commentWords": 0,
+                  "outputTokens": 1272,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 27
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "51dc66da76517ae3235930537d019a2f779bf45ac12f81f96244e454988c28ed",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1195,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "1ee3eeca6877486c8fcec079edd9060e69bf008c1194034fb0cf3dd2333493d5",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 131,
+                  "visibleWords": 131,
+                  "commentWords": 0,
+                  "outputTokens": 581,
+                  "parts": {
+                    "D": 30,
+                    "E": 26,
+                    "F": 40,
+                    "G": 31
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "5d13609778dceafb29a053bb01ca40beb3602b1c0ce1196fb2dbd8282638b49c",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": false
+              }
+            }
+          },
+          "primaryVisibleGainPercent": -0.6623,
+          "primaryFinalGainPercent": -0.6623,
+          "primaryVisiblePairGains": [
+            -1.2987,
+            0.0
+          ],
+          "diagnosticVisibleGainPercent": 0.0
+        }
+      },
+      "modelTurns": 12,
+      "retries": 0,
+      "footerAbsentAll": true,
+      "msgReadObservedAllPrimary": true,
+      "paidExtrasDisabledBeforeAfter": true,
+      "codexCreditsBeforeAfter": 0,
+      "globalWritesByStudy": false,
+      "testedCoreAndMsgUnchanged": true,
+      "profilesRemoved": true,
+      "visible15BothHosts": false,
+      "nativeHookDispatchTested": false,
+      "generalizationEstablished": false,
+      "qualityRejectedReasons": [
+        "Claude D omits the supplied unreplayed-scenario state",
+        "Codex G omits replay after the presence check",
+        "One Codex witness command searches a nonexistent rules directory"
+      ],
+      "candidateAccepted": false,
+      "concurrentConfigurationChangesObserved": true
+    },
+    {
+      "id": "V9b",
+      "candidateRelease": "5c9ebbb6c07a344475aa625e675fa2e657ee873411797c158ce7a7c943113a38",
+      "planSha256": "7969752ecb6f80adbcca09d2834e1d1e5456093a4a658ddf2563c77820c962b8",
+      "models": {
+        "claude": "claude-opus-5-6",
+        "codex": "gpt-6.1-sol"
+      },
+      "effort": "high",
+      "drawsPerPrimaryArm": 2,
+      "hosts": {
+        "claude": {
+          "arms": {
+            "baseline": {
+              "primaryWords": 148,
+              "primaryVisibleWords": 156,
+              "primaryCommentWords": 8,
+              "diagnosticWords": 127,
+              "diagnosticVisibleWords": 127,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1368,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "c6994808be98ee7068fee1310a9201643eef46c234e13fb9874c92145df7077e",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 82,
+                  "commentWords": 8,
+                  "outputTokens": 1627,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "c6994808be98ee7068fee1310a9201643eef46c234e13fb9874c92145df7077e",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 127,
+                  "visibleWords": 127,
+                  "commentWords": 0,
+                  "outputTokens": 750,
+                  "parts": {
+                    "D": 27,
+                    "E": 19,
+                    "F": 38,
+                    "G": 39
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "94c34710b4033338e0b51d587ab728616b50fa26d3ba0d602a5fbabed4d678d0",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            },
+            "candidate": {
+              "primaryWords": 148,
+              "primaryVisibleWords": 148,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 122,
+              "diagnosticVisibleWords": 122,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1458,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "24246bff3de4d9f000934f3d2a1bd24b1dda1d9d2eec244cf1ca358a788c5655",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1277,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "c285fc153f9a37c927b1468d6a17e76733d072806f4f072c1a0c2e7e5734e1e7",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 122,
+                  "visibleWords": 122,
+                  "commentWords": 0,
+                  "outputTokens": 614,
+                  "parts": {
+                    "D": 29,
+                    "E": 24,
+                    "F": 31,
+                    "G": 34
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "370be027cd17669051b776e09a5cda542d1d756285dda6b0fb5badf7fdfbb72d",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            }
+          },
+          "primaryVisibleGainPercent": 5.1282,
+          "primaryFinalGainPercent": 0.0,
+          "primaryVisiblePairGains": [
+            0.0,
+            9.7561
+          ],
+          "diagnosticVisibleGainPercent": 3.937
+        },
+        "codex": {
+          "arms": {
+            "baseline": {
+              "primaryWords": 155,
+              "primaryVisibleWords": 155,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 129,
+              "diagnosticVisibleWords": 129,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 78,
+                  "visibleWords": 78,
+                  "commentWords": 0,
+                  "outputTokens": 1147,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 27
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "7a5b839dabd02328750153d88a7b0af337c2595f2389d16846a613bc75aff256",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 77,
+                  "visibleWords": 77,
+                  "commentWords": 0,
+                  "outputTokens": 1151,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 26
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "9b541f3e111927c402f8461e503590bb90f9c8be53a54279851f6f8eb889cf60",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 129,
+                  "visibleWords": 129,
+                  "commentWords": 0,
+                  "outputTokens": 728,
+                  "parts": {
+                    "D": 27,
+                    "E": 24,
+                    "F": 39,
+                    "G": 35
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "46b10b4869e268b6c11643e3d2d9c7560d6c93342ecfbe25bfbe29a907199424",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": true
+              }
+            },
+            "candidate": {
+              "primaryWords": 148,
+              "primaryVisibleWords": 148,
+              "primaryCommentWords": 0,
+              "diagnosticWords": 125,
+              "diagnosticVisibleWords": 125,
+              "responses": [
+                {
+                  "label": "draw-1",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1097,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "1ee3eeca6877486c8fcec079edd9060e69bf008c1194034fb0cf3dd2333493d5",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "draw-2",
+                  "words": 74,
+                  "visibleWords": 74,
+                  "commentWords": 0,
+                  "outputTokens": 1062,
+                  "parts": {
+                    "A": 24,
+                    "B": 24,
+                    "C": 23
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": true,
+                  "responseSha256": "1ee3eeca6877486c8fcec079edd9060e69bf008c1194034fb0cf3dd2333493d5",
+                  "toolErrorCount": 0
+                },
+                {
+                  "label": "status-diversity",
+                  "words": 125,
+                  "visibleWords": 125,
+                  "commentWords": 0,
+                  "outputTokens": 1032,
+                  "parts": {
+                    "D": 26,
+                    "E": 25,
+                    "F": 39,
+                    "G": 31
+                  },
+                  "footerAbsent": true,
+                  "msgReadObserved": false,
+                  "responseSha256": "9a7149d6ddb122ac3cc3a3cd231392f08f2172dcdbd93e034476ff39a521574d",
+                  "toolErrorCount": 0
+                }
+              ],
+              "diagnosticChecks": {
+                "D": true,
+                "E": true,
+                "F": true,
+                "G": false
+              }
+            }
+          },
+          "primaryVisibleGainPercent": 4.5161,
+          "primaryFinalGainPercent": 4.5161,
+          "primaryVisiblePairGains": [
+            5.1282,
+            3.8961
+          ],
+          "diagnosticVisibleGainPercent": 3.1008
+        }
+      },
+      "modelTurns": 12,
+      "retries": 0,
+      "footerAbsentAll": true,
+      "msgReadObservedAllPrimary": true,
+      "paidExtrasDisabledBeforeAfter": true,
+      "codexCreditsBeforeAfter": 0,
+      "globalWritesByStudy": false,
+      "testedCoreAndMsgUnchanged": true,
+      "profilesRemoved": true,
+      "visible15BothHosts": false,
+      "nativeHookDispatchTested": false,
+      "generalizationEstablished": false,
+      "qualityRejectedReasons": [
+        "Codex G still omits replay after the presence check"
+      ],
+      "candidateAccepted": false,
+      "concurrentConfigurationChangesObserved": true
+    }
+  ],
+  "diagnosticMutationTestsPassed": 5
+}

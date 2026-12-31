@@ -4,6 +4,21 @@ This is a manual evidence worksheet, not a passed test. Start every check at
 `NOT TESTED`. Offline validators, rendered files and self-reported skill footers
 cannot change a native result to `PASS`.
 
+## Existing focused observations
+
+See the [shared-core status report](../docs/shared-core-status.md) for the installed
+personal core and subsequent rejected candidates. The latest two campaigns used
+24 fresh native CLI responses across Claude and Codex, with the installed `msg`
+cloned into isolated profiles. Primary-case `msg` reads were observed and all
+responses omitted footers; the prompts explicitly requested no footer, so this
+does not independently prove unconstrained default behavior.
+
+Hooks and MCP were disabled in both arms. These campaigns do not qualify native
+global hook dispatch or trust, all checks below, Prismantis rendering, long-session
+behavior or compaction. Keep each row untested until its own scoped receipt exists.
+The latest candidates remain rejected for insufficient gain and a lost Codex
+replay requirement; a shorter answer with a missing check is a failure.
+
 ## Required receipt
 
 Record run ID, host and CLI/app version, model/effort as observed or unknown,

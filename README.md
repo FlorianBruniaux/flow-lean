@@ -26,13 +26,31 @@ Claude Code and Codex; other hosts can load the same plain-Markdown skill.
 <a href="#what-it-does">What it does</a> ·
 <a href="#why">Why</a> ·
 <a href="#eval">Eval</a> ·
+<a href="docs/shared-core-status.md">Shared-core status</a> ·
 <a href="CHANGELOG.md">Changelog</a>
 
 </div>
 
+## Public skill and shared-core integration
+
+This repository ships the full plugin skill. A separate, personal integration in
+[`ai-agents` PR #23](https://github.com/FlorianBruniaux/ai-agents/pull/23)
+renders a short core into a Claude output style and Codex persistent instructions,
+with conditional references and **footers off by default**. Installing this
+public plugin does not install that shared configuration. The public skill still
+defaults to `skills-footer=on`; use `skills footer off` to disable it for a session.
+
+The installed shared core remains the retained version. Two subsequent candidate
+iterations, 24 native responses in total, were rejected. The latest candidate
+reduced visible words by **5.13% on Claude and 4.52% on Codex** against the
+installed core, below the requested 15%; a Codex diagnostic also lost a required
+scenario replay. These are small development tests, not a general benchmark or a
+cost-saving claim. See [status, evidence and remaining work](docs/shared-core-status.md).
+
 ![Flow Lean instructions: preserve facts, choose the required response detail, answer once, and verify according to risk. Host loading and benchmark limits are shown.](docs/assets/flow-lean-overview.png)
 
-[Infographic sources, prompt and provenance](docs/assets/flow-lean-overview.provenance.md)
+[Infographic sources, prompt and provenance](docs/assets/flow-lean-overview.provenance.md).
+The illustration describes the public skill, not the separate shared-core deployment.
 
 ## Examples
 
@@ -174,17 +192,17 @@ Use flow-lean ultra. Give only the Git command that prints the last commit
 which changed src/auth.ts.
 ```
 
-The answer should start with
-`git log -1 --format=%H -- src/auth.ts` and end with a `Skills used:` footer
-containing `flow-lean`. A listed plugin checks installation; this canary
-checks the visible response. A footer is a model declaration, not proof of
-native skill loading. Inspect the host's skill-loading events separately.
+The answer should contain only `git log -1 --format=%H -- src/auth.ts`.
+This exact-output request suppresses the footer even when its session default is
+on. A listed plugin checks installation; this canary checks visible behavior.
+Inspect the host's skill-loading events separately to establish observed loading.
 
 To verify automatic routing, repeat the test in another fresh session without
 naming the skill: `Be concise. Give only the Git command that prints the last
-commit which changed src/auth.ts.` The footer should still contain `flow-lean`.
-Confirm automatic selection through the host's loading events; a missing
-footer alone cannot distinguish a routing failure from a response failure.
+commit which changed src/auth.ts.` Confirm automatic selection through the host's
+loading events. No footer is expected for this exact-output request. For a
+non-exact reply with footers explicitly enabled, a `Skills used:` line is still
+only a model declaration, not proof of native loading.
 
 Installation makes flow-lean available, not automatically active for every
 request. For always-on concise mode, add this instruction to the host's global
@@ -193,6 +211,10 @@ instruction file (`~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`):
 ```text
 Load and apply the installed flow-lean skill in concise mode by default.
 ```
+
+That option loads the full public skill. The separately managed short-core
+integration uses rendered instructions instead; do not stack both mechanisms
+and assume the short-core measurements still apply.
 
 ## What it does
 
@@ -324,6 +346,13 @@ and current 30-case suite have no qualifying paired comparison result. Earlier s
 historical evidence, not a current compression or performance claim.
 
 ## Eval
+
+The [shared-core status report](docs/shared-core-status.md) tracks the merged
+personal integration separately from this public plugin. Its historical V7
+result exceeded 15% on known prompts against an older comparator; later attempts
+at an additional 15% against the installed core failed. Neither result qualifies
+the public 30-case suite. [Sanitized measurement totals](evals/results/shared-core-native-summary.json)
+retain both latest failed iterations; private traces are not published.
 
 The [draft and display pilot](evals/STYLE-PILOT.md) separates response volume,
 fidelity and completion effort from terminal rendering. Offline tools measure

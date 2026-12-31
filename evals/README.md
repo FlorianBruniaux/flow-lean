@@ -17,13 +17,32 @@ Run every command below from the repository root (`flow-lean/`), not from
 inside `evals/`, `--cases` and `--runner-config` default to the right paths
 under `evals/` on their own.
 
+## Shared-core native results
+
+The personal short-core integration is tracked separately in the
+[status report](../docs/shared-core-status.md) and
+[sanitized measurement summary](results/shared-core-native-summary.json).
+It was merged in `ai-agents` PR #23 and installed with footers off. The public
+plugin in this repository is a different artifact.
+
+Two later candidates produced 24 native responses against the installed core,
+using existing subscriptions with paid extras disabled and no Codex credits.
+Both were rejected: the latest gains are 5.13% visible words on Claude and 4.52%
+on Codex, with a missing Codex replay safeguard. No new candidate was installed.
+The second iteration used feedback from the first; neither is a held-out study.
+Hooks and MCP were disabled symmetrically. Live hook dispatch, long sessions,
+compaction and Prismantis rendering remain separate qualification tasks.
+The aggregate export permits arithmetic checks; private raw traces are not
+included, so it is not a standalone reproduction of semantic or loading checks.
+
 ## Draft and display pilot
 
 The [style pilot](STYLE-PILOT.md) adds offline segment measurements, explicit
 spending authorization and a personal-pilot decision separate from the historical
 release gate. Its synthetic [interaction cases](interaction-cases.jsonl) are
 development examples, not held-out qualification. The
-[native worksheet](NATIVE-STYLE-CHECKS.md) starts at `NOT TESTED` on each host.
+[native worksheet](NATIVE-STYLE-CHECKS.md) starts at `NOT TESTED` for each new
+configuration and host; the focused shared-core observations do not fill all rows.
 No campaign or shared activation is implied by these tools.
 
 ## Routing scenarios

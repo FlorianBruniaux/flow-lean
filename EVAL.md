@@ -1,5 +1,10 @@
 # flow-lean regression eval
 
+Scope: this battery targets the full public `SKILL.md`. The separately installed
+short core has [its own status and native evidence](docs/shared-core-status.md).
+Do not treat its focused results as a pass for this battery, or a battery pass as
+proof of native hooks, long-session behavior or post-compaction persistence.
+
 Reusable test battery for the `flow-lean` skill. Run it in a COLD session (no prior
 context) after any change to `SKILL.md`, then read your run against the interpretation
 guide at the bottom.
