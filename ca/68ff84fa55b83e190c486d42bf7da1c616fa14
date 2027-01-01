@@ -1,0 +1,31 @@
+docs/shared-core-status.md
+  s_c4643ddebd21c4::t_c5b98d960be211 28-32
+evals/results/claude-long-session.md
+  s_c4643ddebd21c4::t_c5b98d960be211 14-19
+evals/results/claude-precompact-retest-summary.json
+  s_c4643ddebd21c4::t_6c7927d710c3bb 1-279
+evals/README.md
+  s_c4643ddebd21c4::t_c5b98d960be211 45-50
+evals/NATIVE-STYLE-CHECKS.md
+  s_c4643ddebd21c4::t_c5b98d960be211 44-48
+evals/results/claude-precompact-retest.md
+  s_c4643ddebd21c4::t_c5b98d960be211 1-88
+CHANGELOG.md
+  s_c4643ddebd21c4::t_c5b98d960be211 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca68ff84fa55b83e190c486d42bf7da1c616fa14",
+  "prompts": {},
+  "sessions": {
+    "s_c4643ddebd21c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bc1-62a4-7913-a9cb-1167a226db9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
