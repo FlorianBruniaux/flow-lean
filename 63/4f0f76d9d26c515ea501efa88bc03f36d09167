@@ -1,0 +1,31 @@
+evals/results/claude-silent-reads.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 11-16
+CHANGELOG.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 9-11
+docs/shared-core-status.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 18-22
+evals/results/claude-progress-permission.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 1-99
+evals/results/claude-progress-permission-summary.json
+  s_c4643ddebd21c4::t_6879a7f734f073 1-176
+evals/README.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 33-38
+evals/NATIVE-STYLE-CHECKS.md
+  s_c4643ddebd21c4::t_61bfa9fb289741 33-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "634f0f76d9d26c515ea501efa88bc03f36d09167",
+  "prompts": {},
+  "sessions": {
+    "s_c4643ddebd21c4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bc1-62a4-7913-a9cb-1167a226db9d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Florian BRUNIAUX <florian@bruniaux.com>"
+    }
+  }
+}
