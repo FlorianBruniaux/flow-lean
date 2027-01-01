@@ -8,6 +8,12 @@ Run: `claude-silence-native-ebb66ik8`. The
 14 responses, hashes, invalid probes, protocol amendment and evidence limits.
 No Codex model call, global installation or additional paid spend was performed.
 
+Follow-up: the separate [progression and permission study](claude-progress-permission.md)
+later observes requested progression, initial progression on a detailed task,
+and native permission requests with simulated allow/deny decisions in four new
+candidate sessions. It does not alter this report's 14 responses or word gains.
+Human permission UI and periodic long-task progression remain untested.
+
 ## Change under test
 
 Both arms used installed release

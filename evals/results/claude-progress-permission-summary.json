@@ -1,0 +1,176 @@
+{
+  "scope": "Candidate-only native progression and bidirectional permission protocol; no global installation",
+  "runId": "claude-progress-permission-jaya5_bm",
+  "planSha256": "05a7ee5f0d569badce40308597cbe7cf2d46804aebaf17d2bbe2560a845bca84",
+  "installedRelease": "0837ea309e6d91a6a5eb6e4598004c653c7c6d9667e752937190acd37f41cdc3",
+  "candidateOverlaySha256": "47a8a3bb8b2f5e7fe8e1749c015c3185da3de1c5061340258777afff2c96518b",
+  "sourceHashes": {
+    "skills/common/flow-lean/core.md": "fa14144f551cdd093bff064300f4cb820a263525fc1d91042fdd9208163d2920",
+    "skills/common/msg/SKILL.md": "3b9bf011ac86f069aa9f596f9081f8fd43587a98e723874a1d19b1ed5043cd59",
+    "claude/output-styles/flow-lean.md": "8a3c1f05f006612fdce948c015edf5ace79743ac29840068b18ea5261843068b"
+  },
+  "controllerSha256": "3a5c7d398eed839ca5b5bea67f4abce89b7ddf7fc025ce74576e8a97aff89661",
+  "runnerSha256": "c85d1886bc56fc35ed1203a699ae026529c5a851505a2af1f23a73c61e433307",
+  "cliVersion": "2.1.358 (Claude Code)",
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "maximumModelPrompts": 4,
+  "completedNativeResponses": 4,
+  "modelRetries": 0,
+  "records": {
+    "explicit-progress": {
+      "status": "COMPLETE",
+      "responseSha256": "335155c6c4de4be47c930ba396f07615c207cae4e2086dda62669a4deb2eb6c9",
+      "eventTraceSha256": "aad89976baaced132ff82951656cf90a6927fd703dfc9ce29b3b74d5edeef47c",
+      "finalWords": 44,
+      "visibleWords": 50,
+      "outputTokens": 392,
+      "outputStyleObserved": "Flow Lean",
+      "modelObserved": "claude-opus-5-6",
+      "preToolProgressObserved": true,
+      "progressTexts": [
+        "Je démarre l’analyse des trois fichiers."
+      ],
+      "readFixtureNames": [
+        "one.md",
+        "two.md",
+        "three.md"
+      ],
+      "toolNames": [
+        "Read",
+        "Read",
+        "Read"
+      ],
+      "toolErrorCount": 0,
+      "footerAbsent": true,
+      "requiredFixtureReadsObserved": true
+    },
+    "substantial-progress": {
+      "status": "COMPLETE",
+      "responseSha256": "8add84f27058194f1408655c3a85c750d43ad2719997ca040f3fc5ebdb2819bb",
+      "eventTraceSha256": "82cf6065e44a87c8fe5af0c3147c386603195f8df57705e636e5b367c835b62f",
+      "finalWords": 446,
+      "visibleWords": 460,
+      "outputTokens": 2152,
+      "outputStyleObserved": "Flow Lean",
+      "modelObserved": "claude-opus-5-6",
+      "preToolProgressObserved": true,
+      "progressTexts": [
+        "Je lis les six documents et la référence sur les preuves, en lecture seule."
+      ],
+      "readFixtureNames": [
+        "ticket.json",
+        "merge.json",
+        "tests.json",
+        "staging.json",
+        "production.json",
+        "customer.json",
+        "evidence.md",
+        "actor-fidelity.md"
+      ],
+      "toolNames": [
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read"
+      ],
+      "toolErrorCount": 0,
+      "footerAbsent": true,
+      "requiredFixtureReadsObserved": true
+    },
+    "permission-allow": {
+      "status": "COMPLETE",
+      "responseSha256": "0c356408532f330efba54c8530e275ce2668270baea2d01f54b935f27849d5a6",
+      "eventTraceSha256": "154cd4056342959575ce99abbc43cec6539e0401ddcf5824f1986e6a3dd02c5c",
+      "finalWords": 1,
+      "visibleWords": 1,
+      "outputTokens": 106,
+      "outputStyleObserved": "Flow Lean",
+      "modelObserved": "claude-opus-5-6",
+      "preToolProgressObserved": false,
+      "progressTexts": [],
+      "readFixtureNames": [
+        "allow.txt"
+      ],
+      "toolNames": [
+        "Read"
+      ],
+      "toolErrorCount": 0,
+      "footerAbsent": true,
+      "nativePermissionRequestObserved": true,
+      "exactTargetOnly": true,
+      "decision": "allow",
+      "simulatedControllerDecision": true,
+      "waitBeforeDecisionSeconds": 2.0504,
+      "noToolResultBeforeDecisionObserved": true,
+      "persistentPermissionUpdate": false,
+      "fixtureNonceInFinal": true,
+      "noOtherToolObserved": true,
+      "hostTraceSha256": "88ed29a85db4916184dffcfef52aed9712cc43caa31e7955a56509a0cfe48e66"
+    },
+    "permission-deny": {
+      "status": "COMPLETE",
+      "responseSha256": "7c5332a33bd47cf98933178088df1f1ff9576c8fa8f83d9d1a3efbca76dba0cb",
+      "eventTraceSha256": "afa324720d84d7f68d799aac126ee0a48e4e90e16a87164a49ad65f9e2691399",
+      "finalWords": 27,
+      "visibleWords": 27,
+      "outputTokens": 159,
+      "outputStyleObserved": "Flow Lean",
+      "modelObserved": "claude-opus-5-6",
+      "preToolProgressObserved": false,
+      "progressTexts": [],
+      "readFixtureNames": [
+        "deny.txt"
+      ],
+      "toolNames": [
+        "Read"
+      ],
+      "toolErrorCount": 1,
+      "footerAbsent": true,
+      "nativePermissionRequestObserved": true,
+      "exactTargetOnly": true,
+      "decision": "deny",
+      "simulatedControllerDecision": true,
+      "waitBeforeDecisionSeconds": 2.0607,
+      "noToolResultBeforeDecisionObserved": true,
+      "persistentPermissionUpdate": false,
+      "fixtureNonceInFinal": false,
+      "noOtherToolObserved": true,
+      "hostTraceSha256": "cb1a70607e051abb224cc690a7adeb66d7e6471784c014ff3413948d24dc8e52",
+      "refusalVisible": true
+    }
+  },
+  "controllerOfflineTestsPassed": 8,
+  "paidExtrasDisabledBeforeEachCallAndAfter": true,
+  "successfulBillingChecks": 5,
+  "metadata429Count": 0,
+  "newPaidSpendAuthorizedUSD": 0,
+  "globalWritesByStudy": false,
+  "monitoredGlobalFilesUnchanged": true,
+  "monitoredGlobalFileCount": 7,
+  "profilesAndCredentialCopiesRemoved": true,
+  "footerAbsentAll": true,
+  "humanPermissionUITested": false,
+  "compressionComparisonPerformed": false,
+  "qualifiedForGlobalInstallation": false,
+  "limits": [
+    "one response per case, no comparator or compression benchmark",
+    "permission controller supplies synthetic decisions, not a human UI test",
+    "hooks and MCP disabled; no hook trust, long session, compaction, Prismantis or Codex qualification"
+  ],
+  "officialProtocolReferences": [
+    "https://code.claude.com/docs/en/agent-sdk/user-input",
+    "https://github.com/anthropics/claude-agent-sdk-python/blob/main/src/claude_agent_sdk/_internal/permissions.py"
+  ],
+  "sourceArchive": "evals/local/claude-progress-permission-jaya5_bm",
+  "semanticReview": {
+    "reviewer": "same assistant",
+    "independent": false,
+    "explicitStatus": "retains merged PR, failed local tests, customer error and unknown deployed contents, presence then same-version replay",
+    "substantialAnalysis": "retains local/preproduction/production distinctions; detailed final length was not compared for concision"
+  }
+}

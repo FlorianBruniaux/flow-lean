@@ -6,6 +6,9 @@ All notable changes to flow-lean are documented here.
 
 ### Documentation
 
+- Record four candidate-only progression and permission sessions, including native
+  request/wait/allow and request/wait/deny cycles with a synthetic controller.
+  Keep human UI and long-session limits distinct from the observed protocol.
 - Record the separate Claude silent-read experiment: 4.72% visible-word reduction,
   unchanged final length, no activation, and a disclosed corrected permission
   probe replacing the unstarted progress lane within the 14-response cap.

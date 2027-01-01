@@ -30,6 +30,11 @@ invalidates the denial probe in either arm. Keep that failed setup in the record
 and freeze a corrected probe separately. See the
 [Claude permission path documentation](https://code.claude.com/docs/en/permissions#how-path-patterns-match).
 
+The [four-session progression/permission follow-up](results/claude-progress-permission.md)
+records candidate progression and actual host-protocol permission requests with
+synthetic controller decisions. Treat those observations separately from human
+UI, periodic long-task progression, global hooks and the worksheet's other rows.
+
 ## Required receipt
 
 Record run ID, host and CLI/app version, model/effort as observed or unknown,

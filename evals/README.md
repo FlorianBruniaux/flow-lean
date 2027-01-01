@@ -30,6 +30,12 @@ pair. Visible-word gain is 4.72%, final-word gain is zero; missing-reference and
 corrected denial failures stay visible. The 15% goal is unmet, explicit progress
 remains untested and no candidate is installed.
 
+The subsequent [progression and permission follow-up](results/claude-progress-permission.md)
+uses four candidate-only sessions. Requested and initial detailed-task progression
+are visible; the native host protocol waits for simulated allow/deny decisions.
+Human UI and periodic progression in long execution remain untested. This is
+not another length comparison and does not change the 4.72% result.
+
 The personal short-core integration is tracked separately in the
 [status report](../docs/shared-core-status.md) and
 [sanitized measurement summary](results/shared-core-native-summary.json).

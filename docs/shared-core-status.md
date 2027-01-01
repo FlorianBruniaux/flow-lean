@@ -15,6 +15,11 @@ with unchanged final length, and does not qualify activation. The two shared
 candidates described below remain rejected. The [D/G regression checks](../evals/STATUS-GUARDS.md)
 now cover their observed failures and additional synthetic mutations.
 
+The later [four-session follow-up](../evals/results/claude-progress-permission.md)
+observes candidate progression and host-protocol permission requests with simulated
+allow/deny decisions. Human UI and periodic long-task progression remain untested;
+there is no new length comparison or global activation.
+
 ## What was delivered
 
 [`ai-agents` PR #23](https://github.com/FlorianBruniaux/ai-agents/pull/23) merged
