@@ -41,6 +41,11 @@ in a controlled-latency workload. The interrupted pre-compaction workloads remai
 unqualified. Do not infer automatic-threshold, uninterrupted-session, human-UI or
 global-hook coverage from that receipt.
 
+The [pre-compaction retest](results/claude-precompact-retest.md) supplies a separate
+complete cadence observation after DNS/TLS checks, with network sampling during
+the run. Retain the distinction between that fresh session, the earlier resumed
+post-compaction session and a still-unqualified uninterrupted sequence.
+
 ## Required receipt
 
 Record run ID, host and CLI/app version, model/effort as observed or unknown,

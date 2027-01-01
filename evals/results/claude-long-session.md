@@ -11,6 +11,12 @@ including `/compact`, and two interrupted inputs. No earlier response is replace
 or removed. This is a bounded synthetic study with one compacted conversation,
 not an uninterrupted production session or an activation qualification.
 
+Follow-up: a separate [network-checked pre-compaction retest](claude-precompact-retest.md)
+later completes the same eight-batch workload with six progress points over
+152.68 seconds and no compact event. It leaves these interrupted attempts intact.
+Pre- and post-compaction observations are now available in separate executions;
+an uninterrupted single-session sequence remains unqualified.
+
 ## Candidate and protocol
 
 The candidate is unchanged from the [silent-read experiment](claude-silent-reads.md):

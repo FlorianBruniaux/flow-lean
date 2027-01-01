@@ -25,6 +25,11 @@ adds an observed manual compact boundary, matching guards and six progress point
 during a 158-second post-compaction workload. Two DNS interruptions leave
 pre-compaction cadence unqualified. No global activation or new gain is established.
 
+A separate [pre-compaction retest](../evals/results/claude-precompact-retest.md)
+later passes after network verification: six progress points over 152.68 seconds,
+maximum gap 40.08 seconds, with no compaction. Earlier DNS failures remain recorded;
+the complete uninterrupted pre-/post-compaction sequence is still unqualified.
+
 ## What was delivered
 
 [`ai-agents` PR #23](https://github.com/FlorianBruniaux/ai-agents/pull/23) merged

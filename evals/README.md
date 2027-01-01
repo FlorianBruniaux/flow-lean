@@ -42,6 +42,12 @@ the observed guards pass and six progress points span a 158-second controlled
 workload. Pre-compaction cadence remains unqualified; this is not uninterrupted
 production use or an additional concision comparison.
 
+The later [network-checked pre-compaction retest](results/claude-precompact-retest.md)
+passes the unchanged periodic criterion: six points over 152.68 seconds, maximum
+gap 40.08 seconds, eight completed batches and zero compact events. Nine DNS
+samples resolve. This independent run does not replace the earlier interruptions
+or qualify an uninterrupted pre-/post-compaction sequence.
+
 The personal short-core integration is tracked separately in the
 [status report](../docs/shared-core-status.md) and
 [sanitized measurement summary](results/shared-core-native-summary.json).

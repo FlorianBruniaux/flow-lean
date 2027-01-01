@@ -6,6 +6,9 @@ All notable changes to flow-lean are documented here.
 
 ### Documentation
 
+- Record the separate pre-compaction cadence retest after verified network
+  readiness: six progress points, eight completed batches, zero compact events
+  and sampled DNS health. Preserve earlier failures and uninterrupted-session limits.
 - Record native resume and manual compaction with post-compaction safeguard and
   periodic-progress evidence. Retain the DNS interruptions, unqualified
   pre-compaction cadence and controlled-latency limitations; no activation.

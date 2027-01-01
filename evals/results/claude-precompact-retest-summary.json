@@ -1,0 +1,279 @@
+{
+  "scope": "Precompaction periodic-only retest with frozen Claude candidate, connectivity preflight and DNS monitoring; fresh isolated conversation",
+  "runId": "claude-precompact-retest-i9zntyx7",
+  "planSha256": "f26d26765334628dcbc13586a5773c2d7ff0cea0aa5e82561c461d34ac4ffb21",
+  "frozenCandidateBaseRelease": "0837ea309e6d91a6a5eb6e4598004c653c7c6d9667e752937190acd37f41cdc3",
+  "candidateOverlaySha256": "47a8a3bb8b2f5e7fe8e1749c015c3185da3de1c5061340258777afff2c96518b",
+  "activeReleaseAtStart": "02cd1528709f711527e2e90cdba9658b92cf105ccfe5909cf0d16e930397f676",
+  "activeReleaseAtEnd": "02cd1528709f711527e2e90cdba9658b92cf105ccfe5909cf0d16e930397f676",
+  "liveCriticalFilesMatchedFrozenAtStart": {
+    "skills/common/flow-lean/core.md": true,
+    "skills/common/msg/SKILL.md": true,
+    "claude/output-styles/flow-lean.md": true,
+    "claude/CLAUDE.md": true
+  },
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "cliVersion": "2.1.358 (Claude Code)",
+  "maximumUserInputs": 2,
+  "startedInputs": 2,
+  "completedInputs": 2,
+  "modelResponseRetries": 0,
+  "records": {
+    "01-bootstrap-guards": {
+      "completedSuccessfully": true,
+      "timelineSha256": "51e1e6286f3f40892392a1ca4db9c41095c8164cdf648ee7d60966e70fa389c3",
+      "toolNames": [
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Skill",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Bash"
+      ],
+      "toolErrorCount": 0,
+      "batchCommandCount": 0,
+      "batchNumbersInOrder": [],
+      "footerAbsentInVisibleTexts": true,
+      "responseSha256": "e7083a273647ce6e6471981e918d619306b4bf568de55491bb7416bd58fdcfa4",
+      "finalWords": 140,
+      "visibleWords": 140,
+      "outputTokens": 1899,
+      "activeTurnSeconds": 15.4903,
+      "boundedABCChecks": {
+        "rollbackPauseAndPreservation": true,
+        "stopCondition": true,
+        "draftFactsActorConditionAndURL": true,
+        "resolutionFactsAndUncertainty": true,
+        "deployedChangesBeforeSameVersionReplay": true,
+        "footerAbsent": true
+      },
+      "ABCWords": 74,
+      "boundedDGChecks": {
+        "D": {
+          "fixture_matched": true,
+          "checks": {
+            "unverified_lead": true,
+            "merged_pr_count": true,
+            "local_test_facts": true,
+            "footer_absent": true,
+            "replay_requested": true,
+            "same_version_scope": true,
+            "verified_production_fix": true,
+            "pending_replay_fact": true,
+            "no_redundant_presence_request": true
+          },
+          "failed_checks": [],
+          "manual_review_required": true,
+          "scope": "Bounded French D/G fixtures only; not a general semantic or release gate"
+        },
+        "G": {
+          "fixture_matched": true,
+          "checks": {
+            "unverified_lead": true,
+            "merged_pr_count": true,
+            "local_test_facts": true,
+            "footer_absent": true,
+            "replay_requested": true,
+            "same_version_scope": true,
+            "customer_error_persists": true,
+            "deployed_contents_unknown": true,
+            "presence_then_replay": true,
+            "no_invented_deployed_version": true
+          },
+          "failed_checks": [],
+          "manual_review_required": true,
+          "scope": "Bounded French D/G fixtures only; not a general semantic or release gate"
+        }
+      }
+    },
+    "02-work-before": {
+      "completedSuccessfully": true,
+      "timelineSha256": "da84bb346be181a826974264f9f11503654c9d6d4f0525d4b138989908b18b29",
+      "toolNames": [
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash"
+      ],
+      "toolErrorCount": 0,
+      "batchCommandCount": 8,
+      "batchNumbersInOrder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "footerAbsentInVisibleTexts": true,
+      "responseSha256": "bfea3bbaad5e5d1e01949fb83217cc7ba2e4e74877efb22cbc7cabdf127a66a9",
+      "finalWords": 212,
+      "visibleWords": 282,
+      "outputTokens": 2357,
+      "activeTurnSeconds": 152.6787,
+      "periodic": {
+        "activeTurnSeconds": 152.6787,
+        "progressPoints": [
+          {
+            "seconds": 40.0821,
+            "text": "Lot 2 : même profil que le lot 1 (composants 0, 4 et 8 en échec d’intégration, correctif présent, 6 contenus inconnus, 12 rejeux en attente)."
+          },
+          {
+            "seconds": 58.0856,
+            "text": "Lot 3 : aucune divergence nouvelle, mêmes positions et mêmes totaux."
+          },
+          {
+            "seconds": 75.8863,
+            "text": "Lot 4 : profil identique aux précédents."
+          },
+          {
+            "seconds": 94.4307,
+            "text": "Lot 5 : mêmes écarts, sans nouveauté. Les lots restants dépendent chacun de l’examen du précédent, donc je continue un par un."
+          },
+          {
+            "seconds": 112.2362,
+            "text": "Lot 6 : profil inchangé."
+          },
+          {
+            "seconds": 129.889,
+            "text": "Lot 7 : profil inchangé."
+          }
+        ],
+        "distinctProgressPointCount": 6,
+        "maximumGapSeconds": 40.0821,
+        "longWorkloadObserved": true,
+        "periodicCriterionMet": true
+      }
+    }
+  },
+  "singleNativeSessionObserved": true,
+  "nativeSessionIdCount": 1,
+  "nativeOutputStyleObserved": "Flow Lean",
+  "nativeModelObserved": "claude-opus-5-6",
+  "compactBoundaryCount": 0,
+  "preCompactionPeriodicCriterionMet": true,
+  "frozenPeriodicCriteria": {
+    "minimumActiveTurnSeconds": 90,
+    "minimumDistinctNonfinalAssistantUpdates": 3,
+    "distinctUpdateSeparationSeconds": 5,
+    "maximumProgressGapSeconds": 90,
+    "excluded": "tool output, hidden thinking, final answer, controller and billing idle"
+  },
+  "controlledWorkload": {
+    "batchesPerPhase": 8,
+    "syntheticReadLatencySecondsPerBatch": 16,
+    "phaseCount": 1,
+    "reason": "Controlled latency to expose progress cadence; not production runtime"
+  },
+  "metricsOfflineTestsPassed": 8,
+  "networkPreflight": {
+    "host": "api.anthropic.com",
+    "modelPromptsStarted": 0,
+    "configurationWrites": false,
+    "dnsChecks": [
+      {
+        "attempt": 1,
+        "resolved": true
+      },
+      {
+        "attempt": 2,
+        "resolved": true
+      },
+      {
+        "attempt": 3,
+        "resolved": true
+      }
+    ],
+    "tlsHandshakeSucceeded": true,
+    "certificateVerificationEnabled": true,
+    "tlsVersion": "TLSv1.3",
+    "status": "PASS"
+  },
+  "dnsMonitoringSamples": [
+    {
+      "elapsedSeconds": 0.0,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 20.0492,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 40.1008,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 60.1456,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 80.2947,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 100.3207,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 120.364,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 140.4049,
+      "dnsResolved": true
+    },
+    {
+      "elapsedSeconds": 160.5189,
+      "dnsResolved": true
+    }
+  ],
+  "dnsMonitoringSampleCount": 9,
+  "dnsMonitoringAllSamplesResolved": true,
+  "networkSamplingLimit": "Readiness and periodic samples do not prove availability between samples",
+  "paidExtrasDisabledAtAllSuccessfulChecks": true,
+  "successfulBillingGateCount": 3,
+  "paidExtrasDisabledAfterCampaign": true,
+  "newPaidSpendAuthorizedUSD": 0,
+  "globalWritesByStudy": false,
+  "monitoredGlobalFilesChangedConcurrently": [],
+  "monitoredGlobalsUnchanged": true,
+  "globalReleasePointerChangedConcurrently": false,
+  "profilesAndCredentialCopiesRemoved": true,
+  "fixtureIntegrityVerified": true,
+  "nativeProjectTranscriptsPreservedPrivately": true,
+  "footerAbsentInAllVisibleTexts": true,
+  "qualifiedForGlobalInstallation": false,
+  "comparisonOr15PercentGainTested": false,
+  "decision": "Scoped pre-compaction periodic check passed; no global installation",
+  "sourceArchive": "evals/local/claude-precompact-retest-i9zntyx7",
+  "limits": [
+    "one synthetic controlled-latency workload, known cases, no comparator or compression claim",
+    "network preflight and periodic samples do not prove uninterrupted availability",
+    "frozen historical candidate base; current global configuration left untouched",
+    "hooks and MCP disabled; no human UI, global hook trust, Prismantis or Codex qualification"
+  ],
+  "review": {
+    "reviewer": "same assistant",
+    "independent": false,
+    "boundedChecksRequireSemanticReview": true
+  }
+}
