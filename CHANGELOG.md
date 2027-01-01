@@ -6,6 +6,9 @@ All notable changes to flow-lean are documented here.
 
 ### Documentation
 
+- Record native resume and manual compaction with post-compaction safeguard and
+  periodic-progress evidence. Retain the DNS interruptions, unqualified
+  pre-compaction cadence and controlled-latency limitations; no activation.
 - Record four candidate-only progression and permission sessions, including native
   request/wait/allow and request/wait/deny cycles with a synthetic controller.
   Keep human UI and long-session limits distinct from the observed protocol.

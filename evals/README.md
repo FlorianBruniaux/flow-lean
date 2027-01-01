@@ -36,6 +36,12 @@ are visible; the native host protocol waits for simulated allow/deny decisions.
 Human UI and periodic progression in long execution remain untested. This is
 not another length comparison and does not change the 4.72% result.
 
+The [native long-session follow-up](results/claude-long-session.md) retains two DNS
+interruptions and a native continuation through manual compaction. After compaction,
+the observed guards pass and six progress points span a 158-second controlled
+workload. Pre-compaction cadence remains unqualified; this is not uninterrupted
+production use or an additional concision comparison.
+
 The personal short-core integration is tracked separately in the
 [status report](../docs/shared-core-status.md) and
 [sanitized measurement summary](results/shared-core-native-summary.json).

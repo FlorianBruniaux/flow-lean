@@ -10,6 +10,11 @@ Run: `claude-progress-permission-jaya5_bm`. See the
 candidate-only sessions, not additional draws of the earlier length comparison.
 The earlier **4.72% visible-word gain remains unchanged**, below the 15% target.
 
+Follow-up: the later [native resume and compaction study](claude-long-session.md)
+observes post-compaction safeguards and periodic progression after two recorded
+DNS interruptions. Its pre-compaction cadence and uninterrupted production use
+remain unqualified. It does not change the four cases or limits recorded here.
+
 ## Frozen scope
 
 The candidate uses the same silent-read paragraph as the

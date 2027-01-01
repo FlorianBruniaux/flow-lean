@@ -20,6 +20,11 @@ observes candidate progression and host-protocol permission requests with simula
 allow/deny decisions. Human UI and periodic long-task progression remain untested;
 there is no new length comparison or global activation.
 
+The [native resume/compaction follow-up](../evals/results/claude-long-session.md)
+adds an observed manual compact boundary, matching guards and six progress points
+during a 158-second post-compaction workload. Two DNS interruptions leave
+pre-compaction cadence unqualified. No global activation or new gain is established.
+
 ## What was delivered
 
 [`ai-agents` PR #23](https://github.com/FlorianBruniaux/ai-agents/pull/23) merged

@@ -35,6 +35,12 @@ records candidate progression and actual host-protocol permission requests with
 synthetic controller decisions. Treat those observations separately from human
 UI, periodic long-task progression, global hooks and the worksheet's other rows.
 
+The [native resume/compaction study](results/claude-long-session.md) observes one
+manual compact boundary, retained post-compaction safeguards and periodic progress
+in a controlled-latency workload. The interrupted pre-compaction workloads remain
+unqualified. Do not infer automatic-threshold, uninterrupted-session, human-UI or
+global-hook coverage from that receipt.
+
 ## Required receipt
 
 Record run ID, host and CLI/app version, model/effort as observed or unknown,
